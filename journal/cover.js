@@ -1,5 +1,11 @@
 // 封面。notes 里每一行是一条批注，依次指定栏目、桌面和手机坐标、文字角度、两条曲线和落点。
 function frontispiece() {
+  const hint = `<span class="tapHint" aria-hidden="true">
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path fill="#fff1cb" stroke-width="1.55" d="M19 3C12 -1 2 4 2 13C2 21 10 26 18 23C26 20 26 8 20 4Q16 1 11 3"/>
+      <path stroke-width="2" d="M7.7 13.4Q13 12.7 18.6 13M13.2 7.6Q12.6 13 13.4 18.5"/>
+    </svg>
+  </span>`
   const notes = [
     [
       "kin",
@@ -61,11 +67,11 @@ function frontispiece() {
   <span class="invitation">纯儿的小屋<svg viewBox="0 0 144 53" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M110 7C73 -3 4 4 3 27S88 56 125 41S133 4 62 5"/></svg></span>
   <svg class="trail" viewBox="0 0 76 110" preserveAspectRatio="none" aria-hidden="true"><path d="M3 2C7 37 65 38 62 16C58 0 12 31 21 62Q24 79 39 106M24 96L39 106 41 88"/></svg>
  </a>
- <a class="touch" style="--x:45%;--y:37%;--w:7%;--h:7%" href="#r/mom" title="妈妈不要变老" aria-label="窗台上的鸟，读《妈妈不要变老》"></a>
- <button class="touch" style="--x:73%;--y:18%;--w:9%;--h:16%" data-img="Deer" aria-label="看原画《鹿 · 叶 · 蝶》" title="鹿 · 叶 · 蝶"></button>
- <a class="touch" style="--x:65%;--y:90%;--w:9%;--h:10%" href="#thread/luggage" title="17 kg" aria-label="17 kg，读行李箱的故事"></a>
+ <a class="touch bird" style="--x:45%;--y:37%;--w:7%;--h:7%" href="#r/mom" title="妈妈不要变老" aria-label="窗台上的鸟，读《妈妈不要变老》">${hint}</a>
+ <button class="touch picture" style="--x:73%;--y:18%;--w:9%;--h:16%" data-img="Deer" aria-label="看原画《鹿 · 叶 · 蝶》" title="鹿 · 叶 · 蝶">${hint}</button>
+ <a class="touch luggagePin" style="--x:65%;--y:90%;--w:9%;--h:10%" href="#thread/luggage" title="17 kg" aria-label="17 kg，读行李箱的故事">${hint}</a>
  <a class="penLink" href="#art" aria-label="打开画册">
-  <span class="touch" style="--x:83.7%;--y:90.8%;--w:29%;--h:8%;rotate:-14deg;transform-origin:0 0"></span>
+  <span class="touch pen" style="--x:83.7%;--y:90.8%;--w:29%;--h:8%;rotate:-14deg;transform-origin:0 0">${hint}</span>
   <span class="caption" style="--x:50%;--y:104.5%;--mx:50%;--my:121%;--tilt:-4deg">画册</span>
   <svg class="ink" aria-hidden="true" viewBox="0 0 921 614">
     <g class="wide">

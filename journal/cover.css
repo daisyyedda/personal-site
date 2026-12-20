@@ -161,8 +161,9 @@
   top: var(--y);
   width: var(--w);
   height: var(--h);
-  min-height: 36px;
-  min-width: 36px;
+  min-height: 44px;
+  min-width: 44px;
+  overflow: visible;
 }
 .touch:hover,
 .touch:focus-visible {
@@ -248,6 +249,8 @@ body.cover {
 .portal {
   position: absolute;
   inset: 10% 39% 64% 39%;
+  --rise: 28%;
+  --title-offset: 66%;
   border-radius: 20%;
   outline-offset: 2px;
 }
@@ -304,9 +307,17 @@ body.cover {
     opacity: 0;
   }
 }
+.portal:before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: var(--title-offset);
+  width: 100%;
+  left: 0;
+}
 .portal .invitation {
   position: absolute;
-  top: -66%;
+  top: calc(-1 * var(--title-offset));
   left: 50%;
   transform: translate(-50%, -50%) rotate(-4deg);
   white-space: nowrap;
@@ -328,7 +339,7 @@ body.cover {
 .portal .trail {
   position: absolute;
   width: 39%;
-  height: 69%;
+  height: calc(41% + var(--rise));
   left: 52%;
   bottom: 59%;
   stroke: #fff5c7;
@@ -411,12 +422,24 @@ body.cover {
   .folio {
     --span: min(104vw, 80svh);
   }
+  /* Anchor the bottom of the oval just above the first stroke, at every phone width. */
+  .portal {
+    --rise: 33%;
+    --title-offset: calc(var(--rise) + 7px);
+  }
   .portal .invitation {
-    top: -107%;
-    font-size: clamp(19px, 4.9vw, 26px);
+    top: auto;
+    bottom: calc(100% + var(--title-offset));
+    transform: translateX(-50%) rotate(-4deg);
+    font-size: clamp(16px, 4.55vw, 26px);
+    padding-inline: clamp(8px, 2.5vw, 13px);
+    letter-spacing: 0.105em;
   }
   .portal .trail {
-    height: 72%;
+    filter: drop-shadow(0 1px 1px #713c12);
+  }
+  .portal .trail path {
+    vector-effect: non-scaling-stroke;
   }
   .flyleaf {
     top: 3%;
@@ -479,13 +502,75 @@ body.cover {
   outline-offset: 3px;
 }
 
-/* Keep the five-character title clear of the two side notes on narrow phones. */
-@media (max-width: 420px) and (orientation: portrait) {
-  .portal .invitation {
-    top: -143%;
-    font-size: clamp(16px, 4.5vw, 19px);
+/* The drawn marks sit beside the objects. Each whole object is a tap target. */
+.touch.bird {
+  --pin-x: 8%;
+  --pin-y: 68%;
+}
+.touch.picture {
+  --pin-x: 8%;
+  --pin-y: 10%;
+}
+.touch.luggagePin {
+  --pin-x: 9%;
+  --pin-y: 38%;
+  z-index: 1;
+}
+.touch.pen {
+  --pin-x: 78%;
+  --pin-y: 12%;
+}
+.tapHint {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: clamp(20px, 2.2vw, 27px);
+  transform: translate(-50%, -50%);
+  color: var(--blue);
+  line-height: 0;
+  filter: drop-shadow(0 1px 2px #42221360);
+  transition: transform 0.18s ease;
+}
+.tapHint svg {
+  width: 100%;
+  height: auto;
+}
+.touch.pen .tapHint svg {
+  transform: rotate(14deg);
+}
+.touch:is(:hover, :focus-visible) .tapHint,
+.penLink:is(:hover, :focus-visible) .tapHint {
+  transform: translate(-50%, -50%) scale(1.16);
+}
+.touch:active .tapHint,
+.penLink:active .tapHint {
+  transform: translate(-50%, -50%) scale(0.88);
+}
+.passing .tapHint {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tapHint:before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border: 1.5px solid #ffedb7;
+    border-radius: 48% 53% 48% 51%;
+    opacity: 0;
+    animation: tapCue 1.8s ease-out 1.15s 2;
   }
-  .portal:before {
-    height: 143%;
+  @keyframes tapCue {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.95;
+    }
+    85%,
+    100% {
+      transform: scale(1.85);
+      opacity: 0;
+    }
   }
 }
