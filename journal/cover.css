@@ -3,6 +3,11 @@
   src: url("assets/pen.ttf") format("truetype");
   font-display: swap;
 }
+@font-face {
+  font-family: CoverScript;
+  src: url("assets/cover-script.woff") format("woff");
+  font-display: swap;
+}
 .folio {
   --span: min(74vw, 119vh, 1530px);
   --span: min(74vw, 119svh, 1530px);
@@ -52,29 +57,18 @@
   gap: 2em;
   z-index: 1;
 }
-.flyleaf a {
-  letter-spacing: 0.11em;
-  padding: 9px 0;
-  font-size: 16px;
-}
 .flyleaf .autograph {
   margin-right: auto;
-  position: relative;
-  transform: rotate(-6deg);
-  font:
-    clamp(29px, 2.7vw, 46px) / 1 Pen,
-    cursive;
-  letter-spacing: -0.035em;
+  display: flex;
+  align-items: center;
+  width: clamp(100px, 9.6vw, 150px);
+  min-height: 44px;
+  color: #151620;
 }
 .autograph svg {
-  position: absolute;
-  bottom: -0.04em;
-  left: -0.12em;
-  width: 130%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.15;
-  stroke-linecap: round;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .folio a:hover {
   color: #933f1c;
@@ -127,6 +121,11 @@
 }
 .ink .narrow {
   display: none;
+}
+.case .caption,
+.case .portal .invitation {
+  font-family: CoverScript, var(--hand);
+  font-weight: 400;
 }
 .caption {
   position: absolute;
@@ -201,11 +200,8 @@
     flex-wrap: wrap;
     gap: 1em;
   }
-  .flyleaf a {
-    font-size: 14px;
-  }
   .flyleaf .autograph {
-    font-size: 23px;
+    width: 76px;
   }
   .caption {
     font-size: 18px;
