@@ -51,7 +51,7 @@ function frontispiece() {
     ],
   ]
   return `<div class="folio" role="region" aria-label="主页">
- <div class="flyleaf"><a href="#r/me" class="autograph" aria-label="Daisy Ye，读《我》">Daisy Ye<svg viewBox="0 0 114 12" aria-hidden="true"><path d="M3 9 Q26 2 91 3 Q98 4 44 7 Q30 8 111 6"/></svg></a><a href="#art">画册</a></div>
+ <div class="flyleaf"><a href="#r/me" class="autograph" aria-label="Daisy Ye，读《我》">Daisy Ye<svg viewBox="0 0 114 12" aria-hidden="true"><path d="M3 9 Q26 2 91 3 Q98 4 44 7 Q30 8 111 6"/></svg></a></div>
  <div class="case">
  ${pic("house", "横线本上的圆珠笔插画，敞开的行李箱里是一间洒满夕阳的卧室")}
  <svg class="ink" aria-hidden="true" viewBox="0 0 921 614">${notes.map(([key, x, y, mx, my, t, d, m, cx, cy]) => `<g class="${key === "love" ? "stitch" : ""}"><path pathLength="1" class="wide" d="${d}"/><path pathLength="1" class="narrow" d="${m}"/><circle cx="${cx}" cy="${cy}" r="3.5"/></g>`).join("")}</svg>
@@ -64,7 +64,20 @@ function frontispiece() {
  <a class="touch" style="--x:45%;--y:37%;--w:7%;--h:7%" href="#r/mom" title="妈妈不要变老" aria-label="窗台上的鸟，读《妈妈不要变老》"></a>
  <button class="touch" style="--x:73%;--y:18%;--w:9%;--h:16%" data-img="Deer" aria-label="看原画《鹿 · 叶 · 蝶》" title="鹿 · 叶 · 蝶"></button>
  <a class="touch" style="--x:65%;--y:90%;--w:9%;--h:10%" href="#thread/luggage" title="17 kg" aria-label="17 kg，读行李箱的故事"></a>
- <a class="touch" style="--x:84%;--y:91%;--w:24%;--h:10%;rotate:-14deg;transform-origin:0 0" href="#art" title="画册" aria-label="圆珠笔，打开画册"></a>
+ <a class="penLink" href="#art" aria-label="打开画册">
+  <span class="touch" style="--x:83.7%;--y:90.8%;--w:29%;--h:8%;rotate:-14deg;transform-origin:0 0"></span>
+  <span class="caption" style="--x:50%;--y:104.5%;--mx:50%;--my:121%;--tilt:-4deg">画册</span>
+  <svg class="ink" aria-hidden="true" viewBox="0 0 921 614">
+    <g class="wide">
+     <path class="catch" d="M515 642 C551 663 599 633 579 628 C555 622 585 677 635 596"/>
+     <path pathLength="1" d="M515 642 C551 663 599 633 579 628 C555 622 585 677 635 596 M620 603 L635 596 635 613"/>
+    </g>
+    <g class="narrow">
+     <path class="catch" d="M557 743 C641 743 636 681 608 705 C579 731 665 715 635 600"/>
+     <path pathLength="1" d="M557 743 C641 743 636 681 608 705 C579 731 665 715 635 600 M620 629 L635 600 658 620"/>
+    </g>
+  </svg>
+ </a>
  </div>
  </div>`
 }
