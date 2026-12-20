@@ -1,0 +1,29 @@
+# 叶纯的手记
+
+打开这个文件夹里的 `index.html`，改完文件保存，再刷新浏览器。所有图片和字体都在 `assets/`，无需安装 npm 依赖。
+
+如果浏览器限制本地文件加载，在本目录运行以下命令，打开 <http://127.0.0.1:3000/>。按 Ctrl+C 结束。
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
+
+Windows 可以用 `py -m http.server 3000 --bind 127.0.0.1`。
+
+## 从哪里改起
+
+| 想改的地方 | 打开文件 | 搜索 |
+| --- | --- | --- |
+| 窗户入口、手写批注、点击区域 | `cover.js` | `frontispiece`、`notes`、`进入博客` |
+| 太阳光、封面大小、进入动画 | `cover.css` | `.sunlight`、`--span`、`@keyframes through` |
+| 文章、日期、画名 | `content.js` | 文章标题或画名 |
+| 栏目名和归类 | `app.js` | `const paths` |
+| 时间线摘录、不同主题下的句子、重复意象 | `app.js` | `glimpses`、`perspectives`、`traces` |
+| 正文字号、时间线、手机排版 | `styles.css` | `article`、`.spine`、`@media` |
+| 网页标题和导航 | `index.html` | `<title>`、`<header>` |
+
+改正文时保留两端的反引号，段落之间空一行。原文中能点开画的词要与 `word` 保持一致。日期用 `YYYY.MM.DD`。部分摘录单独选在 `app.js`，改掉原句时也检查对应的摘录。换图片时同步核对 `content.js` 末尾的 `images` 路径与 `sizes` 宽高。
+
+直接预览时可在地址末尾加 `#cover`、`#house`、`#art`、`#read`，分别打开主页、时间线、画册和搜索。
+
+这是一个独立静态站点。用 Git 检出时只需要修改 `journal/`。本地修改和 Git 提交都不会自动同步到当前的 ChatGPT Sites 网站。
