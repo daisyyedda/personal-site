@@ -1,3 +1,4 @@
+const siteTitle = document.title
 const $ = (q) => document.querySelector(q),
   main = $("#main"),
   panel = $("#panel")
@@ -763,7 +764,7 @@ $("#about").onclick = () =>
 <p>文字、画与照片来自叶纯的公众号「纯儿的小屋」和个人网站。文章里的日期为发表或记录时间。</p>
 <p>封面的行李箱是 AI 生成的插画，画册里收录的是叶纯的手绘原作。</p>
 <p>部分文字按截图整理，配图有所删节。两篇无题随笔暂用内容命名。配乐只保留曲名，页面的环境音为合成音。</p>`,
-    "叶纯 · Daisy Ye",
+    siteTitle,
   )
 let ac = null,
   gain
@@ -873,7 +874,7 @@ function render() {
   document
     .querySelectorAll(".links a")
     .forEach((a, i) => a.classList.toggle("on", v === "art" && a.hash === "#art"))
-  document.title = (p ? p.title + " · " : "") + "叶纯 · Daisy Ye"
+  document.title = p ? `${p.title}｜${siteTitle}` : siteTitle
   if (v === "read") {
     list()
     $("input").focus({ preventScroll: true })
