@@ -70,11 +70,13 @@ function frontispiece() {
   <svg class="ink" aria-hidden="true" viewBox="0 0 921 614">
     <g class="wide">
      <path class="catch" d="M515 642 C551 663 599 633 579 628 C555 622 585 677 635 596"/>
-     <path pathLength="1" d="M515 642 C551 663 599 633 579 628 C555 622 585 677 635 596 M620 603 L635 596 635 613"/>
+     <path pathLength="1" d="M515 642 C551 663 599 633 579 628 C555 622 585 677 635 596"/>
+     <circle cx="635" cy="596" r="3.5"/>
     </g>
     <g class="narrow">
      <path class="catch" d="M557 743 C641 743 636 681 608 705 C579 731 665 715 635 600"/>
-     <path pathLength="1" d="M557 743 C641 743 636 681 608 705 C579 731 665 715 635 600 M620 629 L635 600 658 620"/>
+     <path pathLength="1" d="M557 743 C641 743 636 681 608 705 C579 731 665 715 635 600"/>
+     <circle cx="635" cy="600" r="3.5"/>
     </g>
   </svg>
  </a>

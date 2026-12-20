@@ -4,7 +4,6 @@
   font-display: swap;
 }
 .folio {
-  --blue: #242957;
   --span: min(74vw, 119vh, 1530px);
   --span: min(74vw, 119svh, 1530px);
   isolation: isolate;
@@ -17,7 +16,7 @@
   min-height: 100svh;
   color: var(--blue);
   background: radial-gradient(ellipse at 46% 37%, #ffe2bc00 30%, #96623410 82%, #8b51281a), #f4dfc6;
-  font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+  font-family: var(--hand);
 }
 .folio:before,
 .folio:after {
@@ -461,7 +460,6 @@ body.cover {
 }
 .penLink .ink path {
   pointer-events: stroke;
-  stroke-width: 1.4;
 }
 .penLink .ink .catch {
   stroke: transparent;
@@ -479,4 +477,15 @@ body.cover {
 .penLink:focus-visible .caption {
   outline: 2px solid;
   outline-offset: 3px;
+}
+
+/* Keep the five-character title clear of the two side notes on narrow phones. */
+@media (max-width: 420px) and (orientation: portrait) {
+  .portal .invitation {
+    top: -143%;
+    font-size: clamp(16px, 4.5vw, 19px);
+  }
+  .portal:before {
+    height: 143%;
+  }
 }
