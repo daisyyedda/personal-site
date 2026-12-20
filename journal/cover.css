@@ -448,3 +448,35 @@ body.cover {
     animation: none !important;
   }
 }
+
+.penLink {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.penLink .touch,
+.penLink .caption {
+  pointer-events: auto;
+}
+.penLink .ink path {
+  pointer-events: stroke;
+  stroke-width: 1.4;
+}
+.penLink .ink .catch {
+  stroke: transparent;
+  stroke-width: 26;
+  stroke-dasharray: none;
+  animation: none;
+}
+.penLink:is(:hover, :focus-visible) .caption:after {
+  opacity: 1;
+  transform: rotate(-6deg);
+}
+.penLink:focus-visible {
+  outline: none;
+}
+.penLink:focus-visible .caption {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
