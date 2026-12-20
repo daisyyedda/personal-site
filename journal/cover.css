@@ -63,12 +63,12 @@
   align-items: center;
   width: clamp(100px, 9.6vw, 150px);
   min-height: 44px;
-  color: #151620;
 }
 .autograph svg {
   display: block;
   width: 100%;
   height: auto;
+  transform: rotate(-5deg);
 }
 .folio a:hover {
   color: #933f1c;
