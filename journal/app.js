@@ -789,7 +789,16 @@ function chime() {
     a.stop(t + 2.22)
   })
 }
-sound.onclick = async () => {
+function syncSound() {
+  const on = sound.classList.contains("on")
+  for (const button of [sound, $(".folio .moon")]) {
+    if (!button) continue
+    button.title = on ? "关闭环境音" : "开启环境音"
+    button.setAttribute("aria-label", button.title)
+    button.setAttribute("aria-pressed", String(on))
+  }
+}
+async function toggleSound() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)()
     gain = ac.createGain()
@@ -812,11 +821,10 @@ sound.onclick = async () => {
   await ac.resume()
   let on = sound.classList.toggle("on")
   gain.gain.setTargetAtTime(on ? 0.45 : 0, ac.currentTime, 0.12)
-  sound.title = on ? "关闭环境音" : "开启环境音"
-  sound.setAttribute("aria-label", sound.title)
-  sound.setAttribute("aria-pressed", on)
+  syncSound()
   chime()
 }
+sound.onclick = toggleSound
 function update() {
   let max = document.documentElement.scrollHeight - innerHeight
   $("#progress").style.width = (mode === "r" && max > 0 ? (100 * scrollY) / max : 0) + "%"
@@ -858,6 +866,8 @@ function render() {
     backpath = "#house"
     backText = "时间线"
     main.innerHTML = frontispiece()
+    $(".folio .moon").onclick = toggleSound
+    syncSound()
   } else if (isTimeline) {
     timeline(v === "thread" ? id : "all")
     backpath = shortURL(track)

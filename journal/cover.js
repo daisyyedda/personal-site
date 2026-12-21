@@ -63,6 +63,17 @@ function frontispiece() {
     [81, 47], [89, 78], [93, 38], [96, 63], [84, 90],
   ]
   return `<div class="folio" role="region" aria-label="主页">
+ <button class="moon" type="button" aria-label="开启环境音" aria-pressed="false">
+  <span class="orbit" aria-hidden="true">
+   <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0"/></svg>
+  </span>
+  <svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+   <path d="M8 17Q8 10 7 6L20 2Q19.5 9 21 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M8 6L20 2L20 5L8 8.5Z"/>
+   <ellipse cx="5" cy="18" rx="4" ry="2.7" transform="rotate(-23 5 18)"/>
+   <ellipse cx="18" cy="15" rx="4" ry="2.7" transform="rotate(-23 18 15)"/>
+  </svg>
+ </button>
  <div class="fireflies" aria-hidden="true">
  ${lights.map(([x,y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i * 1.7}s;--period:${8 + i % 5}s"></i>`).join("")}
  </div>

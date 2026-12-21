@@ -24,6 +24,11 @@
   font-family: var(--hand);
   --sky: url("assets/dusk.webp");
   --painting-height: clamp(78%, 66.667vw, 145%);
+  /* Moon centre in the original sky painting, before responsive scaling. */
+  --sky-w: 1536;
+  --sky-h: 1024;
+  --moon-x: 1416;
+  --moon-y: 67;
 }
 /* Keep the moon and clouds at opposite edges, blending over the empty sky. */
 .folio:before,
@@ -46,7 +51,88 @@
   .folio {
     --sky: url("assets/dusk-tall.webp");
     --painting-height: clamp(78%, 216.18vw, 130%);
+    --sky-w: 853;
+    --sky-h: 1844;
+    --moon-x: 770;
+    --moon-y: 90;
   }
+}
+.moon {
+  position: absolute;
+  z-index: 2;
+  left: calc(100% * var(--moon-x) / var(--sky-w));
+  top: calc(var(--painting-height) * var(--moon-y) / var(--sky-h));
+  width: calc(100% * 120 / var(--sky-w));
+  height: calc(var(--painting-height) * 120 / var(--sky-h));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #fff2c9;
+}
+.moon:after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 46px);
+  height: max(100%, 46px);
+}
+.moon:focus-visible {
+  outline: 2px solid #fff5d3;
+}
+.moon .orbit {
+  position: absolute;
+  inset: 0;
+  animation: moonTurn 26s linear infinite paused;
+}
+/* Sample a 120px patch of unmarked sky beneath the turning painted moon. */
+.moon:before,
+.orbit:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--sky);
+  background-size: calc(100% * var(--sky-w) / 120) calc(100% * var(--sky-h) / 120);
+  background-position:
+    calc(100% * (var(--moon-x) - 60 - var(--shift, 0)) / (var(--sky-w) - 120))
+    calc(100% * (var(--moon-y) - 60) / (var(--sky-h) - 120));
+  -webkit-mask-image: radial-gradient(ellipse closest-side, black 70%, transparent 99%);
+  mask-image: radial-gradient(ellipse closest-side, black 70%, transparent 99%);
+}
+.moon:before {
+  --shift: 144;
+}
+.moon .note,
+.orbit svg {
+  position: absolute;
+  filter: drop-shadow(0 1px 2px #34346b99);
+  transition: opacity .4s, transform .4s;
+}
+.moon .note {
+  right: 92%;
+  top: 48%;
+  width: clamp(14px, 1.25vw, 21px);
+  transform: rotate(-12deg);
+}
+.orbit svg {
+  width: clamp(7px, 12%, 13px);
+  top: 12%;
+  left: 18%;
+  opacity: 0;
+}
+.moon:is(:hover, :focus-visible, [aria-pressed="true"]) .orbit {
+  filter: drop-shadow(0 0 6px #ffdf8fa8);
+}
+.moon[aria-pressed="true"] .orbit {
+  animation-play-state: running;
+}
+.moon[aria-pressed="true"] .orbit svg {
+  opacity: 1;
+}
+.moon[aria-pressed="true"] .note {
+  transform: translateY(-3px) rotate(6deg);
+}
+@keyframes moonTurn {
+  to { transform: rotate(1turn); }
 }
 .fireflies {
   position: absolute;
@@ -389,6 +475,7 @@ body.cover {
 .passing .case {
   animation: through 0.98s cubic-bezier(0.57, 0.02, 0.29, 1) both;
 }
+.passing .moon,
 .passing .fireflies,
 .passing .caption,
 .passing .ink,
