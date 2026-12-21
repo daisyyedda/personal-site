@@ -56,7 +56,16 @@ function frontispiece() {
       101,
     ],
   ]
+  // 17 kg，十七点萤火。留出标题和签名所在的位置。
+  const lights = [
+    [5, 31], [14, 18], [8, 48], [20, 74], [12, 84], [23, 56],
+    [29, 9], [32, 87], [41, 69], [60, 18], [65, 83], [75, 12],
+    [81, 47], [89, 78], [93, 38], [96, 63], [84, 90],
+  ]
   return `<div class="folio" role="region" aria-label="主页">
+ <div class="fireflies" aria-hidden="true">
+ ${lights.map(([x,y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i * 1.7}s;--period:${8 + i % 5}s"></i>`).join("")}
+ </div>
  <div class="flyleaf">
   <a href="#r/me" class="autograph" aria-label="Daisy Ye 的签名，读《我》">
    <svg viewBox="8 20 329 147" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -72,7 +81,21 @@ function frontispiece() {
   </a>
  </div>
  <div class="case">
- ${pic("house", "横线本上的圆珠笔插画，敞开的行李箱里是一间洒满夕阳的卧室")}
+ <svg class="keepsake" viewBox="0 0 1536 1024" role="img" aria-label="暮色里的圆珠笔画，17 kg 的行李箱里是一间洒满夕阳的卧室">
+  <defs>
+   <clipPath id="suitcase-silhouette">
+    <path d="M194 508 L251 137 Q259 75 310 66 L377 52 473 42 478 31 483 31 491 14 539 13 545 31 561 32 565 38
+      Q763 26 1005 20 L1006 15 1013 14 1019 0 1066 0 1076 13 1087 14 1090 20
+      L1167 17 1206 27 Q1250 51 1252 101 L1244 357 Q1252 435 1294 493
+      L1407 643 Q1417 658 1407 684 L1391 822 Q1387 855 1353 860 L1023 891
+      1054 948 983 976 941 896 372 937 Q322 933 307 900 L224 712 216 555 209 558Z"/>
+    <path d="M1073 986 L1087 977 1087 973 1102 967 1142 955 1145 956 1402 890
+      Q1404 885 1415 883 L1493 868 Q1504 867 1504 886 L1498 893 1424 921 1416 920
+      1152 986 1148 988 1108 997 1103 991 1089 992 1086 988Z"/>
+   </clipPath>
+  </defs>
+  <image href="${images.house}" width="1536" height="1024" clip-path="url(#suitcase-silhouette)"/>
+ </svg>
  <svg class="ink" aria-hidden="true" viewBox="0 0 921 614">${notes.map(([key, x, y, mx, my, t, d, m, cx, cy]) => `<g class="${key === "love" ? "stitch" : ""}"><path pathLength="1" class="wide" d="${d}"/><path pathLength="1" class="narrow" d="${m}"/><circle cx="${cx}" cy="${cy}" r="3.5"/></g>`).join("")}</svg>
  ${notes.map(([k, x, y, mx, my, t]) => `<a class="caption" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--tilt:${t}deg" href="${shortURL(k)}">${paths[k][0]}</a>`).join("")}
  <a class="portal" href="#house" aria-label="进入纯儿的小屋，浏览全部随笔" title="纯儿的小屋">
