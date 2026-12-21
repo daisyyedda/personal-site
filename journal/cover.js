@@ -56,7 +56,7 @@ function frontispiece() {
       101,
     ],
   ]
-  // 17 kg，十七点萤火。留出标题和签名所在的位置。
+  // 17 kg，十七点萤火。留出标题所在的位置。
   const lights = [
     [5, 31], [14, 18], [8, 48], [20, 74], [12, 84], [23, 56],
     [29, 9], [32, 87], [41, 69], [60, 18], [65, 83], [75, 12],
@@ -65,20 +65,6 @@ function frontispiece() {
   return `<div class="folio" role="region" aria-label="主页">
  <div class="fireflies" aria-hidden="true">
  ${lights.map(([x,y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i * 1.7}s;--period:${8 + i % 5}s"></i>`).join("")}
- </div>
- <div class="flyleaf">
-  <a href="#r/me" class="autograph" aria-label="Daisy Ye 的签名，读《我》">
-   <svg viewBox="8 20 329 147" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path stroke-width="2.8" d="M14.6 48 Q23 51 29 78 M21 48 C27 44 37 45 39.6 54 C42 63 37 71 29.7 79.4 Q44 67.5 59.9 53.5"/>
-    <path stroke-width="2.8" d="M64 54 Q59 58 78 56 C91 54.8 110 51 115.5 46 Q116.5 42.5 103.6 37"/>
-    <path fill="currentColor" stroke="none" d="M102 37 Q102 35 105 36 Q110 78 106 140 L105.9 160 Q104 163 102.2 160 Q107 64 102 37Z"/>
-    <path stroke-width="2.8" d="M130.4 43 C135.3 38.2 143.7 41.7 143.1 52 C143.2 60.6 131.4 70.3 133.2 74.7 C135 78.2 144.6 76.3 146.2 79.9 C148.4 84.7 138.3 94.5 142.2 98.3 Q144.6 100.8 153.8 98.4 L142 110.4 Q155.3 99 161.5 82 L173.2 59.8"/>
-    <path stroke-width="2.8" d="M176.4 48.3 C175.8 39.7 183.7 40.2 186.5 45.8 C190.8 56.3 178 74 162.5 92 Q181 80.3 199.4 61.6 C200.9 60.2 196.8 56 194.4 42"/>
-    <path stroke-width="3.55" d="M192.8 26 Q192.4 65 193.3 96 C193.5 111 199.7 116 213 110.3 C229.9 103.9 272.6 69.4 286.7 56.1 Q296.7 47 297.4 42.6"/>
-    <path fill="currentColor" stroke="none" d="M328 91.7 Q329 83.5 330.3 84.9 Q331.7 89.3 330.6 92Z"/>
-    <path fill="currentColor" stroke="none" d="M147 136 Q202 125 279 128 Q228 129 149 139 Q145 140 147 136Z"/>
-   </svg>
-  </a>
  </div>
  <div class="case">
  <svg class="keepsake" viewBox="0 0 1536 1024" role="img" aria-label="暮色里的圆珠笔画，17 kg 的行李箱里是一间洒满夕阳的卧室">
@@ -126,6 +112,9 @@ function frontispiece() {
  </div>`
 }
 function stepThrough(leaf) {
+  // Reparenting the cover restarts CSS animations. Start the zoom at the current pose.
+  const suitcase = leaf.querySelector(".case")
+  suitcase.style.setProperty("--departure", getComputedStyle(suitcase).transform || "none")
   leaf.inert = true
   leaf.setAttribute("aria-hidden", "true")
   leaf.classList.add("passing")

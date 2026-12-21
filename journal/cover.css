@@ -79,38 +79,6 @@
   65% { opacity: 1; transform: translate(calc(var(--drift, 1) * -1vw), -2vh) scale(.85); }
   89%, 100% { opacity: 0; transform: translateY(-4vh) scale(.5); }
 }
-.flyleaf {
-  position: absolute;
-  top: 5.4%;
-  left: 5.2%;
-  right: 5.2%;
-  display: flex;
-  align-items: center;
-  gap: 2em;
-  z-index: 1;
-}
-.flyleaf .autograph {
-  position: relative;
-  margin-right: auto;
-  display: flex;
-  align-items: center;
-  width: clamp(88px, 7.8vw, 120px);
-  min-height: 44px;
-}
-.autograph:before {
-  content: "";
-  position: absolute;
-  inset: -70% -55%;
-  background: radial-gradient(ellipse, #fff1d8a6, transparent 69%);
-  pointer-events: none;
-}
-.autograph svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: rotate(-2deg);
-  filter: drop-shadow(0 0 3px #fff3dccc);
-}
 .folio a:hover {
   color: #933f1c;
 }
@@ -123,7 +91,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 2px 2px #57345345) drop-shadow(-4px 12px 13px #83485538);
+  filter: drop-shadow(0 2px 3px #5734532b) drop-shadow(-3px 18px 18px #60437840);
 }
 .case .ink {
   position: absolute;
@@ -226,24 +194,8 @@
     top: var(--my);
     font-size: clamp(19px, 4.9vw, 26px);
   }
-  .flyleaf {
-    left: 7%;
-    right: 7%;
-    top: 5%;
-    gap: 1.4em;
-  }
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 570px) {
-  .flyleaf {
-    top: 2%;
-    left: 3%;
-    right: 3%;
-    flex-wrap: wrap;
-    gap: 1em;
-  }
-  .flyleaf .autograph {
-    width: 76px;
-  }
   .caption {
     font-size: 18px;
   }
@@ -274,14 +226,40 @@ body.cover {
 .folio {
   --span: min(74vw, 113svh, 1530px);
 }
-.flyleaf {
-  pointer-events: none;
-}
-.flyleaf a {
-  pointer-events: auto;
-}
 .case {
   margin-top: 3svh;
+  transform-origin: 54.1% 24.93%;
+}
+/* Float the illustration, paths and hit areas in one coordinate system. */
+@media (prefers-reduced-motion: no-preference) {
+  .folio:not(.passing) .case {
+    --period: 8s;
+    --lift: min(1.2svh, 1.9vw, 14px);
+    animation: afloat var(--period) ease-in-out calc(var(--period) / -4) infinite;
+  }
+  /* A small out-of-phase translation lets the handwriting trail the case. */
+  .folio:not(.passing) :is(.caption, .invitation) {
+    animation: follow var(--period) ease-in-out infinite;
+  }
+  .case > .caption:nth-of-type(even) {
+    --lag: 0.29;
+  }
+  .folio:not(.passing) .case:is(:has(:focus-visible), :active),
+  .folio:not(.passing) .case:is(:has(:focus-visible), :active) :is(.caption, .invitation) {
+    animation-play-state: paused;
+  }
+}
+@keyframes afloat {
+  0%, 100% {
+    transform: translate3d(-0.18%, var(--lift), 0) rotate(-0.28deg);
+  }
+  50% {
+    transform: translate3d(0.18%, calc(-1 * var(--lift)), 0) rotate(0.28deg);
+  }
+}
+@keyframes follow {
+  0%, 100% { translate: 0 calc(var(--lift) * var(--lag, 0.18)); }
+  50% { translate: 0 calc(var(--lift) * var(--lag, 0.18) * -1); }
 }
 .portal {
   position: absolute;
@@ -409,11 +387,9 @@ body.cover {
   min-height: 0;
 }
 .passing .case {
-  transform-origin: 54.1% 24.93%;
   animation: through 0.98s cubic-bezier(0.57, 0.02, 0.29, 1) both;
 }
 .passing .fireflies,
-.passing .flyleaf,
 .passing .caption,
 .passing .ink,
 .passing .portal > *:not(.sunlight) {
@@ -427,7 +403,7 @@ body.cover {
 }
 @keyframes through {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: var(--departure, none);
   }
   100% {
     transform: translate(-4.1%, 25%) scale(8.5);
@@ -458,7 +434,7 @@ body.cover {
 }
 @media (max-aspect-ratio: 11/10) {
   .folio {
-    --span: min(104vw, 80svh);
+    --span: min(101vw, 80svh);
   }
   /* Anchor the bottom of the oval just above the first stroke, at every phone width. */
   .portal {
@@ -478,9 +454,6 @@ body.cover {
   }
   .portal .trail path {
     vector-effect: non-scaling-stroke;
-  }
-  .flyleaf {
-    top: 4.6%;
   }
 }
 @media (max-height: 570px) {
