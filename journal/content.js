@@ -1266,7 +1266,7 @@ const book = {
   ],
   images: {
     lake: "assets/lake.jpg",
-    roses: "assets/roses.jpg",
+    roses: "assets/roses-close.jpg",
     hands: "assets/hands.jpg",
     Beso: "assets/Beso.jpg",
     Bird: "assets/Bird.jpg",
