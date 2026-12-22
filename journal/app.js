@@ -486,10 +486,14 @@ function backToTop() {
 function timeline(k = "all") {
   track = Object.hasOwn(paths, k) || Object.hasOwn(traces, k) ? k : "all"
   chapter = ""
+  yearTarget = null
   const special = Object.hasOwn(traces, track)
+  const walk = Object.hasOwn(walks, track) ? walks[track] : null
   const records = []
   if (special) {
     traces[track][1].forEach((r, i) => records.push([r[1], episode(track, r, i)]))
+  } else if (walk) {
+    for (const p of chrono) if (paths[track][1].includes(p.id)) records.push([p.date, p])
   } else {
     const included = paths[track][1]
     chrono.forEach((p) => {
@@ -505,14 +509,14 @@ function timeline(k = "all") {
   }
   const years = [...new Set(records.map(([d]) => d.slice(0, 4)))]
   let previous = ""
-  main.innerHTML = `<div class="journey">
+  main.innerHTML = `<div class="journey" ${walk ? `data-walk="${track}"` : ""}>
  <aside class="album">
  <div class="fireflies" aria-hidden="true">${[[7,37],[14,65],[37,13],[44,79],[89,22],[92,60],[84,81],[6,74],[69,8],[33,86],[56,76]].map(([x, y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i*1.7}s;--period:${9+i%5}s"></i>`).join("")}</div>
  <button type="button" id="backdrop" onclick="enlargePhoto(this.dataset.photo)"></button>
- <svg class="swallow" viewBox="0 0 148 22" aria-hidden="true" fill="currentColor">
+ ${walk ? `<a class="charm" href="#r/${topics[track][1]}/quote-${years[0]}" aria-label="${walk.charm[1]}，读《${byID[topics[track][1]].title}》"><img src="assets/objects/${walk.charm[0]}.webp" alt=""></a>` : `<svg class="swallow" viewBox="0 0 148 22" aria-hidden="true" fill="currentColor">
    <path d="M0 12l51-.55v1.1zm148 0-51-.55v1.1z"/>
    <path d="M58 15l11-4Q64 5 61 1q11 4 15 8 4-4 8-2l6-1-6 3q-1 3-7 4-3 5-12 8l6-8-12 5 7-5z"/>
- </svg>
+ </svg>`}
  <div id="inscription"></div>
  <div class="railYears">${years.map((y) => `<button data-year="${y}" onclick="goYear(this.dataset.year)">${y}</button>`).join("")}</div></aside>
  <section class="journal"><nav class="sections">
@@ -525,7 +529,8 @@ function timeline(k = "all") {
  <button onclick="threadMenu()" class="traceMenu" ${special ? 'aria-current="page"' : ""}>又见 <svg width="11" height="7" viewBox="0 0 11 7"><path d="m1 1 4.5 4L10 1" fill="none" stroke="currentColor"/></svg></button>
  <a class="glass" aria-label="搜索随笔" href="#read"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></a>
  </nav>
- <div class="smallYears">${years.map((y) => `<button data-year="${y}" onclick="goYear(this.dataset.year)">${y}</button>`).join("")}</div><div class="spine">
+ <div class="smallYears">${years.map((y) => `<button data-year="${y}" onclick="goYear(this.dataset.year)">${y}</button>`).join("")}</div>
+ ${walk ? walkMap(track, records.map(([, p]) => p)) : `<div class="spine">
  ${special ? `<div class="motifTitle"><small>又见</small><h1>${traces[track][0]}</h1></div>` : ""}
  ${records
    .map(([date, html]) => {
@@ -535,11 +540,12 @@ function timeline(k = "all") {
      return heading + html
    })
    .join("")}
- </div>
+ </div>`}
  <div class="lastLine"><a href="#cover">主页</a><a href="#art">画册</a><button onclick="backToTop()">回到开头 ↑</button></div>
  </section></div>`
   syncYears()
 }
+let yearTarget
 function goYear(y) {
   let m = $('[data-mark="' + y + '"]')
   if (!m) return
@@ -548,13 +554,17 @@ function goYear(y) {
     $(".sections").offsetHeight +
     $(".smallYears").offsetHeight +
     12
-  scrollTo({
-    top:
-      y === $("[data-mark]").dataset.mark
-        ? $(".journey").offsetTop
-        : scrollY + m.getBoundingClientRect().top - above,
-    behavior: reduced.matches ? "instant" : "smooth",
-  })
+  const isWalk = !!$(".starWalk")
+  const top = !isWalk && m === $("[data-mark]")
+    ? $(".journey").offsetTop
+    : scrollY + m.getBoundingClientRect().top - above
+  if (isWalk) {
+    // On a short route multiple years fit in the last viewport. Light up the one selected.
+    yearTarget = {year: y, top: Math.max(0, Math.min(top, document.documentElement.scrollHeight - innerHeight))}
+    m.querySelector(".treasure").focus({preventScroll: true})
+  }
+  scrollTo({top, behavior: reduced.matches ? "instant" : "smooth"})
+  syncYears()
 }
 function syncYears() {
   if (!$(".journey")) return
@@ -564,7 +574,11 @@ function syncYears() {
     "inView",
     scrollY >= $(".album").offsetHeight - $("header").offsetHeight - 1,
   )
-  const y = (
+  if (yearTarget) {
+    if (Math.abs(scrollY - yearTarget.top) < 2) yearTarget.arrived = true
+    else if (yearTarget.arrived) yearTarget = null
+  }
+  const y = yearTarget?.arrived ? yearTarget.year : (
     scrollY <= 0
       ? marks[0]
       : marks
@@ -587,7 +601,7 @@ function syncYears() {
     const [width, height] = book.sizes[photo]
     frame.style.setProperty("--ratio", width / height)
     frame.setAttribute("aria-label", "放大照片，" + photos[photo])
-    frame.innerHTML = pic(photo, photos[photo])
+    frame.innerHTML = pic(photo, photos[photo]) + (Object.hasOwn(walks, track) ? '<span class="peek" aria-hidden="true"></span>' : "")
     frame.dataset.photo = photo
   }
   $("#inscription").innerHTML =
@@ -597,6 +611,7 @@ addEventListener("scroll", syncYears, { passive: true })
 addEventListener("resize", syncYears)
 function contextQuote(p, frame) {
   const [k, i] = String(frame || "").split("-")
+  if (k === "scene" && Object.hasOwn(walks, i)) return walkQuote(i, p)
   if (k === "view" && Object.hasOwn(perspectives, i)) return perspectives[i][p.id]
   if (k === "art" && Object.hasOwn(art, i)) return p.quote
   if (
@@ -646,7 +661,8 @@ function read(p, frame) {
   const entry = /^[0-6]$/.test(frame) ? memories[frame] : null
   const passage = entry && entry[3] === p.id
   const focusText = contextQuote(p, frame)
-  const k = artFor(p),
+  const linkedDrawing = frame === "scene-" + track && walks[track]?.stops[p.id]?.[2]
+  const k = linkedDrawing || artFor(p),
     other = byID[art[k].slice(4).find((id) => id !== p.id)]
   let used = false
   const content = p.body
@@ -786,7 +802,7 @@ $("#about").onclick = () =>
   dialog(
     `<p>“几个月之前的我：热爱音乐，热爱弹琴，热爱绘画，热爱写作，热爱读书，热爱表演……热爱与艺术有关的一切。”</p><a class="lin" href="#r/me">《我》　2023.10.14</a>
 <p>文字、画与照片来自叶纯的公众号「纯儿的小屋」和个人网站。文章里的日期为发表或记录时间。</p>
-<p>封面的行李箱和时间线的窗景是 AI 生成的插画，画册里收录的是叶纯的手绘原作。</p>
+<p>封面的行李箱、时间线的窗景和小物件是 AI 生成的插画，画册里收录的是叶纯的手绘原作。</p>
 <p>部分文字按截图整理，配图有所删节。两篇无题随笔暂用内容命名。配乐只保留曲名，页面的环境音为合成音。</p>`,
     siteTitle,
   )
@@ -905,6 +921,13 @@ function render() {
     backpath = "#art"
     backText = "画册"
   }
+  // Preserve the trail even when a reader follows a shared article URL.
+  const sceneKey = route.split("/")[2]?.match(/^scene-(love|work|kin|self)$/)?.[1]
+  if (v === "r" && sceneKey && paths[sceneKey][1].includes(id)) {
+    track = sceneKey
+    backpath = shortURL(track)
+    backText = "「" + paths[track][0] + "」"
+  }
   $("#backTrack").href = shortURL(track)
   $("#backTrack").textContent = track === "all" ? "全部" : (traces[track] || paths[track])[0]
   document
@@ -926,6 +949,7 @@ function render() {
     $("article mark").scrollIntoView({ block: "center" })
   update()
   syncYears()
+  startWalk()
 }
 addEventListener("hashchange", render)
 render()

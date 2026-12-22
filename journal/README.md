@@ -27,3 +27,10 @@ Windows 可以用 `py -m http.server 3000 --bind 127.0.0.1`。
 直接预览时可在地址末尾加 `#cover`、`#house`、`#art`、`#read`，分别打开主页、时间线、画册和搜索。
 
 这是一个独立静态站点。用 Git 检出时只需要修改 `journal/`。本地修改和 Git 提交都不会自动同步到当前的 ChatGPT Sites 网站。
+
+### 四条主题时间线
+
+- 直接打开 `#thread/love`、`#thread/work`、`#thread/kin`、`#thread/self`，分别对应纽扣、工牌、屋檐和蝴蝶。
+- 在 `app.js` 的 `paths` 里把文章 ID 加进对应栏目。每条线会按文章日期自动排序。
+- 在 `trails.js` 的 `walks` 下配置对应栏目的 `stops`。每篇的数组依次填物件文件名（不含 .webp）、中文名、可选画作 ID、可选原文定位句。定位句请复制同一段内连续的原文。没有单独设置物件的文章会用打开的书。
+- 物件放在 `assets/objects/`。手绘原图仍取自 `content.js`。颜色、轨迹、动效和手机排版在 `trails.css`。
