@@ -894,15 +894,15 @@ footer {
   --line: #333b742e;
   --hand: "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
 }
-body.timeline {
+body.timeline, body.shelf {
   --left: 47%;
   --sky: #1a1b3c;
   --gold: #ffda95;
   --starlight: #fff4de;
   background: var(--sky);
 }
-#sound .luna, .timeline #sound b, .timeline #backTrack { display: none; }
-.timeline #sound .luna {
+#sound .luna, .timeline #sound b, .shelf #sound b, .timeline #backTrack { display: none; }
+:is(.timeline, .shelf) #sound .luna {
   display: block;
   width: 44px;
   height: 44px;
@@ -910,7 +910,7 @@ body.timeline {
   filter: drop-shadow(0 0 7px #ffce6e54);
   animation: moonTurn 26s linear infinite paused;
 }
-.timeline #sound.on .luna { animation-play-state: running; }
+:is(.timeline, .shelf) #sound.on .luna { animation-play-state: running; }
 .timeline :focus-visible { outline-color: var(--gold); }
 .timeline dialog :focus-visible { outline-color: var(--clay); }
 .timeline > footer,
@@ -956,7 +956,7 @@ body.timeline {
   isolation: isolate;
   color: var(--starlight);
 }
-.journey:before {
+:is(.journey, .library):before {
   content: "";
   position: fixed;
   inset: 0;
@@ -970,7 +970,7 @@ body.timeline {
     url("assets/window.webp") center / 109% 100% no-repeat;
 }
 /* Keep the city lights out of the lines of text as the journal scrolls. */
-.journey:after {
+:is(.journey, .library):after {
   content: "";
   position: fixed;
   z-index: -1;
@@ -1444,12 +1444,12 @@ article .thread:after, article .threads:before {
       linear-gradient(#10102b55, transparent 20%, transparent 75%, #17173330 94%, var(--sky)),
       url("assets/window-tall.webp") center / 100% 100% no-repeat;
   }
-  .journey:before {
+  :is(.journey, .library):before {
     background:
       linear-gradient(#1215306b, #1617359c),
       url("assets/window-tall.webp") 60% 45% / auto max(140svh, 205vw) no-repeat;
   }
-  .journey:after { display: none; }
+  :is(.journey, .library):after { display: none; }
   #backdrop {
     --photo-width: min(82vw, 540px);
     height: min(clamp(206px, 46svh, 530px), calc(var(--photo-width) / var(--ratio)));

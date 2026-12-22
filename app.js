@@ -429,7 +429,7 @@ function threadMenu() {
     `<div class="motifs">${Object.entries(traces)
       .map(
         ([key, [name]]) =>
-          `<a href="#thread/${key}"><strong>${name}</strong><span>${marginalia[key]}</span></a>`,
+          `<a href="#thread/${key}">${littleObject(reprises[key][0])}<strong>${name}</strong><span>${marginalia[key]}</span></a>`,
       )
       .join("")}</div>`,
     "又见",
@@ -473,11 +473,6 @@ function moment(p) {
  <h2>${p.title}</h2><p class="${/^[A-Za-z]/.test(note) ? "english" : ""}">${esc(note)}</p></a>
  ${echoes.length ? `<div class="threads">${echoes.map(([k]) => threadLink(k, p.id === "lifeinaday" && k === "ice" ? "三次冰淇淋" : null)).join("")}</div>` : ""}</div>`
 }
-function episode(k, r, i) {
-  const [id, year, caption, sentence, word] = r
-  const p = byID[id]
-  return `<div class="moment episode"><a href="#r/${id}/${k}-${i}"><div class="when">${caption}</div><p>${esc(sentence).replace(word, "<u>" + word + "</u>")}</p><small>《${p.title}》 　${p.date}</small></a></div>`
-}
 function backToTop() {
   const target = $(".sections [aria-current]") || $("header .homeLink")
   target?.focus({ preventScroll: true })
@@ -491,7 +486,7 @@ function timeline(k = "all") {
   const walk = Object.hasOwn(walks, track) ? walks[track] : null
   const records = []
   if (special) {
-    traces[track][1].forEach((r, i) => records.push([r[1], episode(track, r, i)]))
+    traces[track][1].forEach(r => records.push([r[1], r]))
   } else if (walk) {
     for (const p of chrono) if (paths[track][1].includes(p.id)) records.push([p.date, p])
   } else {
@@ -508,12 +503,13 @@ function timeline(k = "all") {
     records.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
   }
   const years = [...new Set(records.map(([d]) => d.slice(0, 4)))]
+  const navIcons = {all: "book", ...Object.fromEntries(Object.entries(walks).map(([key, walk]) => [key, walk.charm[0]]))}
   let previous = ""
-  main.innerHTML = `<div class="journey" ${walk ? `data-walk="${track}"` : ""}>
+  main.innerHTML = `<div class="journey" ${special ? 'data-walk="echo"' : walk ? `data-walk="${track}"` : ""}>
  <aside class="album">
  <div class="fireflies" aria-hidden="true">${[[7,37],[14,65],[37,13],[44,79],[89,22],[92,60],[84,81],[6,74],[69,8],[33,86],[56,76]].map(([x, y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i*1.7}s;--period:${9+i%5}s"></i>`).join("")}</div>
  <button type="button" id="backdrop" onclick="enlargePhoto(this.dataset.photo)"></button>
- ${walk ? `<a class="charm" href="#r/${topics[track][1]}/quote-${years[0]}" aria-label="${walk.charm[1]}，读《${byID[topics[track][1]].title}》"><img src="assets/objects/${walk.charm[0]}.webp" alt=""></a>` : `<svg class="swallow" viewBox="0 0 148 22" aria-hidden="true" fill="currentColor">
+ ${walk ? `<a class="charm" href="#r/${topics[track][1]}/quote-${years[0]}" aria-label="${walk.charm[1]}，读《${byID[topics[track][1]].title}》"><img src="assets/objects/${walk.charm[0]}.webp" alt=""></a>` : special ? `<button type="button" class="charm" aria-label="又见，切换线索" onclick="threadMenu()">${littleObject(reprises[track][0])}</button>` : `<svg class="swallow" viewBox="0 0 148 22" aria-hidden="true" fill="currentColor">
    <path d="M0 12l51-.55v1.1zm148 0-51-.55v1.1z"/>
    <path d="M58 15l11-4Q64 5 61 1q11 4 15 8 4-4 8-2l6-1-6 3q-1 3-7 4-3 5-12 8l6-8-12 5 7-5z"/>
  </svg>`}
@@ -523,15 +519,14 @@ function timeline(k = "all") {
  ${Object.entries(paths)
    .map(
      ([key, [name]]) =>
-       `<a href="${shortURL(key)}" ${track === key ? 'aria-current="page"' : ""}>${name}</a>`,
+       `<a href="${shortURL(key)}" ${track === key ? 'aria-current="page"' : ""}>${littleObject(navIcons[key])}${name}</a>`,
    )
    .join("")}
- <button onclick="threadMenu()" class="traceMenu" ${special ? 'aria-current="page"' : ""}>又见 <svg width="11" height="7" viewBox="0 0 11 7"><path d="m1 1 4.5 4L10 1" fill="none" stroke="currentColor"/></svg></button>
- <a class="glass" aria-label="搜索随笔" href="#read"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></a>
+ <button onclick="threadMenu()" class="traceMenu" aria-haspopup="dialog" ${special ? 'aria-current="page"' : ""}>${littleObject('jar')}又见</button>
+ <a class="glass" aria-label="搜索随笔" href="#read">${littleObject('lens')}</a>
  </nav>
  <div class="smallYears">${years.map((y) => `<button data-year="${y}" onclick="goYear(this.dataset.year)">${y}</button>`).join("")}</div>
- ${walk ? walkMap(track, records.map(([, p]) => p)) : `<div class="spine">
- ${special ? `<div class="motifTitle"><small>又见</small><h1>${traces[track][0]}</h1></div>` : ""}
+ ${special ? echoMap(track, traces[track]) : walk ? walkMap(track, records.map(([, p]) => p)) : `<div class="spine">
  ${records
    .map(([date, html]) => {
      let year = date.slice(0, 4)
@@ -567,7 +562,7 @@ function goYear(y) {
   syncYears()
 }
 function syncYears() {
-  if (!$(".journey")) return
+  if (!document.body.classList.contains("timeline") || !$(".journey")) return
   document.body.classList.toggle("scrolled", scrollY > 12)
   const marks = [...document.querySelectorAll("[data-mark]")]
   $(".smallYears").classList.toggle(
@@ -707,45 +702,79 @@ ${
 <aside class="echo"><button data-img="${k}">${pic(k, art[k][1], true)}<small>${art[k][1]}　${art[k][2]}</small></button><a href="#r/${other.id}"><span class="tag">${other.date}</span><blockquote>${esc(other.quote)}</blockquote><strong>《${other.title}》</strong></a></aside>
 <a href="${backpath}" class="lin readBack">回到${backText}</a></article><div class="wrap">${exits(p)}</div></section>`
 }
+function libraryHead(icon, title, extra) {
+  return `<aside class="desk">
+    <div class="crest">${littleObject(icon)}<i class="glintStar" aria-hidden="true"></i></div>
+    <h1>${title}</h1>${extra}
+  </aside>`
+}
+
+function highlight(text, query) {
+  const pos = text.toLowerCase().indexOf(query)
+  if (!query || pos < 0) return esc(text)
+  return esc(text.slice(0, pos)) + "<mark>" + esc(text.slice(pos, pos+query.length)) + "</mark>" + esc(text.slice(pos+query.length))
+}
+
 function list() {
-  main.innerHTML = `<section class="wrap"><div class="head"><div class="row"><h1>搜索随笔</h1><label class="find"><input type="search" aria-label="搜索随笔" placeholder="篇名、日期或一句话"></label></div>
-${lastRead ? `<a class="lin" href="#r/${lastRead}">上次读到《${byID[lastRead].title}》</a>` : ""}</div><div id="entries"></div></section>`
-  const all = Object.values(byID)
-  all.sort((a, b) =>
-    (b.date.match(/^[0-9.]+/)?.[0] || "").localeCompare(a.date.match(/^[0-9.]+/)?.[0] || ""),
-  )
-  function filter(s = "") {
-    let f = s.trim().toLowerCase()
-    $("#entries").innerHTML =
-      all
-        .filter((p) => (p.body + p.title + p.date + p.note).toLowerCase().includes(f))
-        .map((p) => {
-          let hit = p.body.toLowerCase().indexOf(f),
-            d =
-              hit !== -1 && f
-                ? (hit > 14 ? "…" : "") + p.body.slice(Math.max(0, hit - 14), hit + 100)
-                : p.quote
-          return `<a class="index" href="#r/${p.id}"><span class="micro">${p.date}</span><div><h3>${p.title}</h3><p>${esc(d)}</p></div></a>`
-        })
-        .join("") || '<p style="padding:35px 0">这一页没有找到。试试「夏天」或「妈妈」。</p>'
+  const head = libraryHead("lens", "搜索随笔", `
+    <label class="find"><input type="search" aria-label="搜索随笔" placeholder="篇名、日期、线索或一句话" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+    </label>
+    <div class="tally" role="status"></div>
+    ${lastRead ? `<a class="resume" href="#r/${lastRead}">上次读到《${esc(byID[lastRead].title)}》</a>` : ""}`)
+  main.innerHTML = `<div class="library lookup">${head}<section id="entries" aria-label="随笔"></section></div>`
+  const all = [...chrono].reverse()
+  function filter(value) {
+    const q = value.trim().toLowerCase()
+    const matching = q && Object.entries(traces).find(([, [name]]) => name.includes(q))
+    const [motif, [name, passages]] = matching || ["", ["", []]]
+    const hits = all.filter(p => [p.title,p.date,p.note,p.body].some(text => text?.toLowerCase().includes(q))
+      || passages.some(row => row[0] === p.id))
+    $(".tally").textContent = hits.length + " 篇"
+    const related = motif ? `<a class="related" href="#thread/${motif}">又见 · ${name}　${passages[0][1]} — ${passages.at(-1)[1]}</a>` : ""
+    $("#entries").innerHTML = related + hits.map(p => {
+      const at = q ? p.body.toLowerCase().indexOf(q) : -1
+      const passage = passages.find(row => row[0] === p.id)
+      const excerpt = passage ? name + "　·　" + passage[3] : at < 0
+        ? (q && p.note?.toLowerCase().includes(q) ? p.note : p.quote)
+        : (at > 14 ? "…" : "") + p.body.slice(Math.max(0, at-14), at + q.length + 90)
+      const stamp = passage ? reprises[motif][0] : Object.values(walks).map(w => w.stops[p.id]?.[0]).find(Boolean) || "book"
+      return `<a class="index" href="#r/${p.id}">${littleObject(stamp)}
+        <div><time>${highlight(p.date,q)}</time><h3>${highlight(p.title,q)}</h3>
+        <p>${highlight(excerpt,q)}</p></div></a>`
+    }).join("") || '<p class="empty">没找到这句话。试试「夏天」或「妈妈」。</p>'
   }
   filter(jump)
-  {
-    $("input").value = jump
-    $("input").oninput = (e) => {
-      jump = e.target.value
-      filter(jump)
-    }
+  const input = $(".find input")
+  input.value = jump
+  input.oninput = e => {
+    jump = e.target.value
+    filter(jump)
+    if (scrollY) window.scrollTo(0,0)
   }
 }
+
+const orderedDrawings = () => arts.filter(a => images[a[0]]).sort((a,b) => b[2].localeCompare(a[2]))
 function gallery() {
-  main.innerHTML = `<section class="wrap"><div class="head"><h1>画册</h1></div><div class="grid gallery">${arts
-    .filter((a) => images[a[0]])
-    .map(
-      ([k, t, d]) =>
-        `<button class="tile" data-img="${k}">${pic(k, t, true)}<h3>${t}</h3><small>${d}</small></button>`,
-    )
-    .join("")}</div></section>`
+  const drawings = orderedDrawings()
+  const years = [...new Set(drawings.map(a => a[2].slice(0,4)))]
+  const head = libraryHead("pen", "画册", `<div class="inkYears">${years.map(y => `<button data-ink="${y}">${y}</button>`).join("")}</div>`)
+  main.innerHTML = `<div class="library sketchbook">${head}
+    <ol class="starWalk gallery" aria-label="圆珠笔画">${drawings.map(([key,title,date], i) =>
+      `<li class="waypoint" data-painted="${date.slice(0,4)}" style="${stepStyle(i)}">
+        ${i < drawings.length-1 ? filament("art", i) : ""}
+        <button class="treasure tile" data-img="${key}" aria-label="放大《${esc(title)}》，${date}">
+          <span class="stillLife">${pic(key,title,i>2)}<i class="glintStar" aria-hidden="true"></i></span>
+          <time>${date}</time><h3>${esc(title)}</h3>
+        </button>
+      </li>`).join("")}</ol></div>`
+  for (const btn of document.querySelectorAll("[data-ink]")) {
+    btn.onclick = () => {
+      const row = $('[data-painted="' + btn.dataset.ink + '"]')
+      row.querySelector("button").focus({preventScroll:true})
+      row.scrollIntoView({block:"start", behavior: reduced.matches ? "instant" : "smooth"})
+    }
+  }
 }
 function dialog(html, label = "画廊") {
   panel.innerHTML =
@@ -770,7 +799,7 @@ function detail(k) {
   if (!images[k]) return
   let a = art[k],
     label = a ? a[1] : photos[k],
-    available = arts.filter((r) => images[r[0]]),
+    available = orderedDrawings(),
     i = available.indexOf(a)
 
   dialog(
@@ -783,7 +812,7 @@ function detail(k) {
             .join("")}</div>`
         : ""
     }
- <div class="row bottom"><button class="lin" onclick="panel.close()">合上</button>${a ? `<button class="lin" data-img="${available[(i + 1) % available.length][0]}">下一张</button>` : ""}</div>`,
+ <div class="row bottom"><button class="lin" onclick="panel.close()">合上</button>${a ? `<button class="lin" data-img="${available[(i + available.length - 1) % available.length][0]}">上一张</button><button class="lin" data-img="${available[(i + 1) % available.length][0]}">下一张</button>` : ""}</div>`,
     a ? "圆珠笔　 /　" + a[2] : "摄影",
   )
 }
@@ -884,6 +913,11 @@ function render() {
   $(".passing")?.remove()
   const leaf = $("#main .folio")
   route = location.hash.slice(1) || "cover"
+  const showAgain = route === "again"
+  if (showAgain) {
+    history.replaceState(null, "", "#house")
+    route = "house"
+  }
   let [v, id] = route.split("/"),
     p = byID[id]
   if (!Object.hasOwn(byID, id)) p = null
@@ -900,8 +934,9 @@ function render() {
   }
   const isTimeline = ["house", "map", "thread"].includes(v)
   if (leaf?.dataset.stage === "open" && isTimeline && !reduced.matches) stepThrough(leaf)
-  document.body.className = isTimeline ? "timeline" : v === "cover" ? "cover" : ""
-  $('meta[name="theme-color"]').content = isTimeline ? "#1a1b3c" : v === "cover" ? "#faf6eb" : "#faf8f7"
+  const onShelf = v === "read" || v === "art"
+  document.body.className = isTimeline ? "timeline" : onShelf ? "shelf" : v === "cover" ? "cover" : ""
+  $('meta[name="theme-color"]').content = isTimeline || onShelf ? "#1a1b3c" : v === "cover" ? "#faf6eb" : "#faf8f7"
   if (v === "cover") {
     track = "all"
     backpath = "#house"
@@ -922,21 +957,27 @@ function render() {
     backText = "画册"
   }
   // Preserve the trail even when a reader follows a shared article URL.
+  const motif = route.split("/")[2]?.match(/^([a-z]+)-(\d+)$/)
+  if (v === "r" && motif && Object.hasOwn(traces, motif[1]) && traces[motif[1]][1][+motif[2]]?.[0] === id) {
+    track = motif[1]
+    backpath = shortURL(track)
+    backText = "「" + traces[track][0] + "」"
+  }
   const sceneKey = route.split("/")[2]?.match(/^scene-(love|work|kin|self)$/)?.[1]
   if (v === "r" && sceneKey && paths[sceneKey][1].includes(id)) {
     track = sceneKey
     backpath = shortURL(track)
     backText = "「" + paths[track][0] + "」"
   }
-  $("#backTrack").href = shortURL(track)
-  $("#backTrack").textContent = track === "all" ? "全部" : (traces[track] || paths[track])[0]
+  $("#backTrack").href = onShelf ? "#house" : shortURL(track)
+  $("#backTrack").textContent = onShelf || track === "all" ? "全部" : (traces[track] || paths[track])[0]
   document
     .querySelectorAll(".links a")
     .forEach((a, i) => a.classList.toggle("on", v === "art" && a.hash === "#art"))
   document.title = p ? `${p.title}｜${siteTitle}` : siteTitle
   if (v === "read") {
     list()
-    $("input").focus({ preventScroll: true })
+    if (innerWidth > 900) $("input").focus({ preventScroll: true })
   } else if (v === "art") gallery()
   else if (v === "w") spread(p)
   else if (v === "r") {
@@ -950,6 +991,7 @@ function render() {
   update()
   syncYears()
   startWalk()
+  if (showAgain) threadMenu()
 }
 addEventListener("hashchange", render)
 render()
