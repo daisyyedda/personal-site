@@ -251,30 +251,17 @@
 .treasure:focus .stillLife:before { opacity: .42; }
 .treasure:focus h2 { color: var(--silk); }
 
-/* Navigation keeps the same objects in the room, its paths and the archive. */
+/* The topic bar uses text labels and a single search lens. */
 .shelfLink { display: none; }
 .shelf .shelfLink { display: inline-flex; align-items: center; }
 .trinket { display: block; object-fit: contain; }
-.sections .trinket { width: clamp(24px,2.35vw,38px); height: clamp(24px,2.35vw,38px); }
-.sections :is(a,button) { gap: 4px; }
 .sections .glass .trinket { width: 32px; height: 32px; }
 .sections .trinket, .index .trinket { transition: transform .34s ease; }
 .sections :is(a,button):is(:hover,:focus-visible) img, .index:is(:hover,:focus-visible) img {
   transform: translateY(-3px) rotate(-7deg) scale(1.1);
 }
-.sections :is(a,button)[aria-current] img { filter: drop-shadow(0 0 6px #ffca7199); }
-@media (min-width: 901px) and (max-width: 1390px), (max-width: 760px) {
-  .sections :is(a,button) { flex-direction: column; justify-content: center; gap: 1px; height: 100%; line-height: 1.14; }
-  .sections [aria-current]:after { bottom: 2px; }
-}
-@media (min-width: 1391px) {
-  .sections { gap: 6px; }
-  .sections [aria-current]:after { bottom: -5px; }
-}
 @media (max-width: 760px) {
-  .sections .trinket { width: 21px; height: 21px; }
   .sections .glass .trinket { width: 26px; height: 26px; }
-  .sections [aria-current]:after { bottom: 1px; }
 }
 .shelf, dialog:has(.motifs, .full) {
   --ink: #fff4de;
