@@ -36,7 +36,7 @@ const anchors = {
 }
 const photos = {
   lake: "蓝天下，站在粉色湖边抬起手",
-  roses: "坐在木桌前，望着红玫瑰",
+  roses: "木桌前，侧脸与一束红玫瑰",
   hands: "相握的手，白色针织袖口",
   summerstories2: "多伦多 · The Woman in Cabin 10",
   summerstories3: "苏州 · 黄昏的光",
