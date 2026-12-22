@@ -727,7 +727,7 @@ body:before {
   opacity: 0.035;
 }
 header {
-  background: #fbf1dff5;
+  background: #faf8f7f5;
 }
 header nav {
   max-width: none;
@@ -883,7 +883,7 @@ footer {
   }
 }
 :root {
-  --page: #fbf1df;
+  --page: #faf8f7;
   --blue: #242957;
   --ink: #262c4c;
   --light: #545872;
@@ -893,12 +893,26 @@ footer {
   --cream: var(--page);
   --line: #333b742e;
   --hand: "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
-  --rules: repeating-linear-gradient(0deg, #324d8610 0, transparent 1.4px, transparent 32px);
 }
 body.timeline {
-  --left: 43%;
-  background: var(--page);
+  --left: 47%;
+  --sky: #1a1b3c;
+  --gold: #ffda95;
+  --starlight: #fff4de;
+  background: var(--sky);
 }
+#sound .luna, .timeline #sound b, .timeline #backTrack { display: none; }
+.timeline #sound .luna {
+  display: block;
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 7px #ffce6e54);
+  animation: moonTurn 26s linear infinite paused;
+}
+.timeline #sound.on .luna { animation-play-state: running; }
+.timeline :focus-visible { outline-color: var(--gold); }
+.timeline dialog :focus-visible { outline-color: var(--clay); }
 .timeline > footer,
 .timeline .brand,
 .timeline #progress {
@@ -909,35 +923,61 @@ body.timeline {
   top: 0;
   left: 0;
   width: var(--left);
-  color: var(--blue);
+  color: var(--starlight);
+  text-shadow: 0 1px 5px #100e24, 0 0 12px #110f28;
   background: none;
   backdrop-filter: none;
 }
 .timeline header nav {
   height: 86px;
-  margin: 0 3.3vw;
-  justify-content: flex-end;
+  margin: 0 3vw;
+  justify-content: space-between;
 }
-.timeline .links {
-  gap: 25px;
+.timeline .links { gap: 22px; }
+.timeline header .homeLink, .timeline header .links a {
+  font: clamp(21px, 1.55vw, 28px) / 1 CoverScript, var(--hand);
+  letter-spacing: .07em;
 }
-.timeline .links a:hover,
-.timeline #sound:hover {
-  color: var(--clay);
-  text-decoration: underline;
-  text-underline-offset: 6px;
+.timeline header a:hover, .timeline #sound:hover {
+  color: var(--gold);
+  text-decoration: none;
 }
+/* One continuous window behind the photo and the reading column. */
 .journey {
+  --blue: var(--starlight);
+  --thread: var(--gold);
+  --light: #e4e2f2;
+  --shade: #e2d6d1;
+  --line: #ffdfac3d;
+  --path: #f7cd8670;
+  --clay: var(--gold);
   display: grid;
   grid-template-columns: var(--left) 1fr;
+  isolation: isolate;
+  color: var(--starlight);
 }
-/* A facing page for the photo and the line from the journal. */
-body:not(.cover) {
-  background-image: var(--rules);
+.journey:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 36%, #11132e42 47%, #13153183 64%, #12132e6b),
+    radial-gradient(ellipse 32% 16% at 26% 94%, #11132ddb, transparent 74%),
+    radial-gradient(ellipse 27% 17% at 26% 76%, #11132d80, transparent 85%),
+    linear-gradient(#10102c99, transparent 16%, transparent 63%, #11132e54 79%, #0c0e2eae),
+    url("assets/window.webp") center / 109% 100% no-repeat;
 }
-body:not(.cover):before {
-  opacity: 0.09;
-  mix-blend-mode: multiply;
+/* Keep the city lights out of the lines of text as the journal scrolls. */
+.journey:after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 55% 0 0 39%;
+  background: linear-gradient(transparent, #131531d6 76%, #11132edf);
+  mask-image: linear-gradient(90deg, transparent, black 20%);
+  pointer-events: none;
 }
 .album {
   position: sticky;
@@ -951,15 +991,17 @@ body:not(.cover):before {
   align-items: center;
   justify-content: center;
   gap: clamp(11px, 1.55svh, 21px);
-  padding: max(94px, 10svh) 0 max(86px, 11svh);
-  background:
-    linear-gradient(90deg, transparent 91%, #78512808 98%, #78512817),
-    radial-gradient(ellipse at 18% 0%, #fffaf0, transparent 80%), #f7ecd9;
-  box-shadow: 1px 0 #69422126;
+  padding: max(90px, 10svh) 0 max(92px, 13svh) 5vw;
+  text-shadow: 0 1px 5px #100e24, 0 0 14px #0c0e2c;
 }
+.album .fireflies {
+  z-index: 0;
+  overflow: hidden;
+}
+.album .fireflies i { box-shadow: 0 0 3px 1px #ffec9c, 0 0 12px 3px #ffbd458c; }
 /* The frame follows the image. Flex shrink leaves room for longer excerpts. */
 #backdrop {
-  --photo-width: min(35vw, 790px);
+  --photo-width: min(33vw, 790px);
   position: relative;
   height: min(57svh, 820px, calc(var(--photo-width) / var(--ratio)));
   min-height: 0;
@@ -977,18 +1019,19 @@ body:not(.cover):before {
   height: auto;
   max-height: 100%;
   object-fit: contain;
-  box-shadow: 0 0 0 5px #fffaf0, 0 0 0 6px #a3875b70, 0 4px 12px 4px #66431e0c;
+  box-shadow: 0 0 0 4px #201e38, 0 0 0 5px #eacf92bd, 0 12px 42px #06051866;
   transition: box-shadow .35s ease;
   animation: breathe .55s ease;
 }
 #backdrop:is(:hover, :focus-visible) img {
-  box-shadow: 0 0 0 5px #fffaf0, 0 0 0 6px #a3875bb8, 0 7px 17px 4px #66431e1a;
+  box-shadow: 0 0 0 4px #201e38, 0 0 0 5px var(--gold), 0 0 28px #f7c26940;
 }
 .swallow {
   flex: none;
   height: clamp(14px, 1.9svh, 20px);
   width: auto;
-  color: #9c7743;
+  color: var(--gold);
+  filter: drop-shadow(0 0 4px #fbbe6666);
   pointer-events: none;
 }
 dialog:has(.photoView) {
@@ -1032,11 +1075,13 @@ dialog:has(.photoView)::backdrop {
 }
 #inscription {
   flex: none;
-  max-width: 89%;
+  position: relative;
+  max-width: 90%;
   text-align: center;
-  font: clamp(17px, min(1.48vw, 3.1vh), 28px) / 1.7 var(--hand);
+  font: clamp(20px, min(1.8vw, 3.2vh), 32px) / 1.42 CoverScript, var(--hand);
   letter-spacing: 0.025em;
   color: var(--blue);
+  text-shadow: 0 1px 4px #0d0c26, 0 0 10px #0d0c26, 0 0 20px #0d0c2699;
 }
 #inscription a {
   display: inline-block;
@@ -1049,9 +1094,9 @@ dialog:has(.photoView)::backdrop {
 }
 .railYears {
   position: absolute;
-  left: 9%;
-  right: 9%;
-  bottom: clamp(16px, 3.6vh, 68px);
+  left: 22%;
+  right: 11%;
+  bottom: clamp(18px, 3.4vh, 68px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1063,25 +1108,24 @@ dialog:has(.photoView)::backdrop {
   min-width: 34px;
   min-height: 44px;
   position: relative;
-  color: var(--shade);
+  color: #f0e4d8;
+  text-shadow: 0 1px 4px #090e27, 0 0 10px #090e27;
 }
-.railYears button[aria-current="true"],
-.railYears button:hover {
-  color: var(--blue);
+.railYears button[aria-current="true"], .railYears button:hover {
+  color: var(--gold);
 }
-.railYears button[aria-current="true"]:after,
-.sections [aria-current]:after {
+.railYears button[aria-current="true"]:after, .sections [aria-current]:after {
   content: "";
   position: absolute;
-  inset: 3px -8px;
-  transform: rotate(-7deg);
-  border: 1.4px solid currentColor;
-  border-radius: 51% 44% 55% 48%;
-  pointer-events: none;
+  width: 112%;
+  height: 6px;
+  bottom: 1px;
+  left: -6%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1 5 Q29 -1 59 3 Q28 3 12 6' fill='none' stroke='%23ffd98b' stroke-linecap='round' stroke-width='1.15'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
 .journal {
   min-width: 0;
-  padding: 0 clamp(35px, 5.5vw, 130px) 0 clamp(38px, 5vw, 125px);
+  padding: 0 clamp(35px, 5.5vw, 130px) 0 clamp(18px, 2.1vw, 72px);
 }
 .sections {
   position: sticky;
@@ -1090,13 +1134,26 @@ dialog:has(.photoView)::backdrop {
   height: 86px;
   max-width: none;
   gap: 14px;
-  background: var(--page);
-  font: 17px var(--hand);
+  font: clamp(21px, 1.55vw, 28px) CoverScript, var(--hand);
   letter-spacing: 0.1em;
   z-index: 5;
-  border-bottom: 1px solid #5c4d3726;
+  border-bottom: 1px solid var(--line);
   margin: auto;
 }
+.sections:before {
+  content: "";
+  position: absolute;
+  inset: 0 -1.6vw -1px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(#171834fa 45%, #1d1e40f5);
+  mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+  opacity: 0;
+  transition: opacity .24s;
+}
+.scrolled .sections:before { opacity: 1; }
+.journal { text-shadow: 0 1px 4px #100f29a6; }
+
 .sections > a,
 .sections > button {
   position: relative;
@@ -1112,17 +1169,17 @@ dialog:has(.photoView)::backdrop {
 }
 .spine {
   position: relative;
-  margin: 3.8vh 0 0 7px;
+  margin: 4.6vh 0 0 7px;
   padding: 0 0 20px clamp(31px, 3.3vw, 64px);
 }
 .spine:before {
   content: "";
   position: absolute;
-  top: 40px;
+  top: 30px;
   bottom: 0;
   left: 0;
   width: 1px;
-  background: linear-gradient(to bottom, var(--path), #52629c49 99%, transparent);
+  background: linear-gradient(to bottom, var(--path), #ebc18455 99%, transparent);
 }
 .yearMark,
 .moment,
@@ -1135,40 +1192,39 @@ dialog:has(.photoView)::backdrop {
     400 clamp(54px, 4.9vw, 88px) / 1.12 Pen,
     cursive;
   margin: 0 0 28px;
-  color: var(--blue);
+  color: var(--gold);
+  text-shadow: 0 0 22px #f3b25826;
   width: max-content;
 }
 .yearMark:after {
   content: "";
   position: absolute;
-  width: 115%;
-  left: -4%;
-  height: 0.15em;
-  bottom: -0.04em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 11'%3E%3Cpath d='M2 8Q48 0 129 3Q55 5 40 9Q82 6 142 7' fill='none' stroke='%23313c75' stroke-linecap='round' stroke-width='1.2'/%3E%3C/svg%3E")
-    center / 100% 100% no-repeat;
+  width: 1.8em;
+  height: .58em;
+  left: calc(100% + .2em);
+  top: .18em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 48'%3E%3Cpath d='M1 38Q34 45 58 19L89 30 127 9' fill='none' stroke='%23f9d59b' stroke-opacity='.56' stroke-width='.9' stroke-dasharray='2 4'/%3E%3Cg fill='%23ffdf9c'%3E%3Ccircle cx='27' cy='37' r='1.65'/%3E%3Ccircle cx='58' cy='19' r='2.6'/%3E%3Ccircle cx='89' cy='30' r='1.7'/%3E%3Cpath d='M127 0Q128 8 134 9Q128 10 127 18Q126 10 120 9Q126 8 127 0'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
 }
-.yearMark:before,
-.moment:before {
+.yearMark:before, .moment:before {
   content: "";
   position: absolute;
   left: calc(-1 * var(--distance));
-  top: 54%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--thread);
-  transform: translate(-45%, -50%);
-  border: 4px solid var(--page);
-  outline: 1px solid var(--path);
+  top: 52%;
+  width: 23px;
+  height: 30px;
+  transform: translate(-48%, -50%);
+  background: radial-gradient(ellipse, #fffde6, #ffda90 48%, #f1af6b);
+  clip-path: polygon(50% 0, 60% 36%, 69% 44%, 100% 50%, 69% 56%, 60% 65%, 50% 100%, 40% 65%, 31% 56%, 0 50%, 31% 44%, 40% 36%);
 }
+.yearMark { filter: drop-shadow(0 0 7px #f7bd6729); }
 .moment:before {
-  width: 7px;
-  height: 7px;
+  clip-path: none;
+  width: 6px;
+  height: 6px;
   top: 11px;
-  border: 2px solid var(--page);
-  background: var(--thread);
-  outline: 0;
+  border-radius: 50%;
+  background: #ffe3a3;
+  box-shadow: 0 0 0 3px #ffc7821c, 0 0 10px 2px #ffc5685c;
 }
 .moment {
   padding: 0 0 clamp(42px, 6.3vh, 92px);
@@ -1190,7 +1246,7 @@ dialog:has(.photoView)::backdrop {
   letter-spacing: 0.02em;
 }
 .moment p {
-  color: #41435a;
+  color: #e4e2f2;
   font: clamp(17px, 1.25vw, 23px) / 1.95 var(--serif);
   white-space: pre-line;
   letter-spacing: 0.02em;
@@ -1226,7 +1282,7 @@ dialog:has(.photoView)::backdrop {
   left: 0;
   right: 0;
   height: 4px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='4'%3E%3Cpath d='M0 2 Q3 0 6 2T12 2T18 2T24 2' stroke='%23364083' stroke-width='.9' fill='none'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='4'%3E%3Cpath d='M0 2 Q3 0 6 2T12 2T18 2T24 2' stroke='%23efc58a' stroke-width='.9' fill='none'/%3E%3C/svg%3E")
     repeat-x;
 }
 .thread sup {
@@ -1241,7 +1297,7 @@ dialog:has(.photoView)::backdrop {
   display: block;
   transform: rotate(-5deg);
   margin-right: -13px;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 29 15' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 11C7 11 24 -1 15 2S12 15 19 9Q24 4 28 8' fill='none' stroke='%23364083'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 29 15' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 11C7 11 24 -1 15 2S12 15 19 9Q24 4 28 8' fill='none' stroke='%23efc58a'/%3E%3C/svg%3E")
     center/contain no-repeat;
 }
 .sketches {
@@ -1252,19 +1308,7 @@ dialog:has(.photoView)::backdrop {
 }
 .sketches button {
   width: 23%;
-  transform: rotate(-3deg);
   transition: transform 0.3s;
-}
-.sketches button:nth-child(2) {
-  transform: rotate(3deg);
-  margin-top: 17px;
-}
-.sketches button:nth-child(3) {
-  transform: rotate(-1.5deg);
-}
-.sketches button:nth-child(4) {
-  transform: rotate(4deg);
-  margin-top: 10px;
 }
 .sketches button:hover,
 .sketches button:focus-visible {
@@ -1275,11 +1319,7 @@ dialog:has(.photoView)::backdrop {
 .snapshot img {
   display: block;
   width: 100%;
-  background: white;
-  padding: 5px;
-  box-shadow:
-    0 1px 3px #4a351926,
-    0 7px 13px #43352116;
+  box-shadow: 0 0 0 3px #21203b, 0 0 0 4px #edca8b88, 0 8px 18px #09081d55;
 }
 .sketches img {
   aspect-ratio: 3/4 !important;
@@ -1293,7 +1333,6 @@ dialog:has(.photoView)::backdrop {
 .sketches.solo button {
   width: 62%;
   max-width: 360px;
-  transform: rotate(-1.5deg);
 }
 .sketches.solo img {
   aspect-ratio: auto !important;
@@ -1308,7 +1347,6 @@ dialog:has(.photoView)::backdrop {
   float: right;
   width: 26%;
   margin: 0 4px 12px 22px;
-  transform: rotate(2deg);
   max-width: 174px;
 }
 .snapshot img {
@@ -1332,7 +1370,8 @@ dialog:has(.photoView)::backdrop {
   letter-spacing: 0;
 }
 .episode u {
-  background: #f1ddbd80;
+  color: var(--gold);
+  background: #ecbc6421;
   text-decoration: none;
 }
 .motifs {
@@ -1369,16 +1408,19 @@ dialog:has(.photoView)::backdrop {
 article .threads {
   margin: 40px 0;
 }
+article .thread:after, article .threads:before {
+  filter: brightness(.48) saturate(.65);
+}
 @media (min-width: 901px) and (max-width: 1120px) {
   .journal {
     padding-inline: 34px;
   }
   .sections {
-    font-size: 15px;
+    font-size: 19px;
   }
   .railYears {
-    left: 6%;
-    right: 6%;
+    left: 17%;
+    right: 8%;
   }
 }
 @media (max-width: 900px) {
@@ -1396,18 +1438,25 @@ article .threads {
     height: auto;
     min-height: 0;
     gap: 11px;
-    padding: 68px 0 10px;
+    padding: 68px 0 clamp(88px, 14svh, 165px);
     width: 100%;
-    background: linear-gradient(#fff8eb, #f7ecda);
-    box-shadow: 0 1px 2px #61361220;
+    background:
+      linear-gradient(#10102b55, transparent 20%, transparent 75%, #17173330 94%, var(--sky)),
+      url("assets/window-tall.webp") center / 100% 100% no-repeat;
   }
+  .journey:before {
+    background:
+      linear-gradient(#1215306b, #1617359c),
+      url("assets/window-tall.webp") 60% 45% / auto max(140svh, 205vw) no-repeat;
+  }
+  .journey:after { display: none; }
   #backdrop {
     --photo-width: min(82vw, 540px);
     height: min(clamp(206px, 46svh, 530px), calc(var(--photo-width) / var(--ratio)));
     flex-shrink: 0;
   }
   #inscription {
-    font-size: clamp(16px, 4.4vw, 22px);
+    font-size: clamp(19px, 5.1vw, 25px);
     max-width: 94%;
   }
   .railYears {
@@ -1418,16 +1467,15 @@ article .threads {
   .railYears button {
     font-size: 20px;
   }
-  .sections [aria-current]:after {
-    inset: 5px -5px;
-  }
+  .sections:before { inset-inline: calc(-1 * var(--gutter)); mask-image: none; }
   .journal {
-    padding: 0 6vw;
+    --gutter: 6vw;
+    padding: 0 var(--gutter);
   }
   .sections {
     height: 65px;
     gap: 9px;
-    font-size: 15px;
+    font-size: clamp(18px, 5vw, 22px);
     letter-spacing: 0;
   }
   .sections > button {
@@ -1481,11 +1529,7 @@ article .threads {
 }
 @media (max-width: 380px) {
   .journal {
-    padding: 0 4.8vw;
-  }
-  .sections {
-    gap: 5px;
-    font-size: 14px;
+    --gutter: 4.8vw;
   }
   .railYears button {
     font-size: 18px;
@@ -1554,7 +1598,7 @@ article .threads {
     position: sticky;
     z-index: 4;
     top: 64px;
-    background: var(--page);
+    background: #1d1e40;
     height: 36px;
     justify-content: space-between;
     align-items: center;
@@ -1606,20 +1650,20 @@ article .threads {
 }
 @media (max-width: 900px) {
   .timeline > header .links a {
-    font-size: 15px;
+    font-size: 21px;
   }
 }
 @media (max-width: 365px) {
   .sections > a,
   .sections > button {
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 0;
   }
 }
 @media (max-width: 430px) {
   .sections {
     gap: 4px;
-    font-size: clamp(14px, 3.8vw, 15px);
+    font-size: clamp(17px, 4.8vw, 20px);
   }
   .sections > button {
     gap: 1px;
@@ -1630,7 +1674,7 @@ article .threads {
 }
 @media (max-width: 335px) {
   .journal {
-    padding-inline: 3.5vw;
+    --gutter: 3.5vw;
   }
   .sections {
     gap: 3px;
@@ -1709,18 +1753,10 @@ article .threads {
     height: 54px;
   }
   .timeline > header {
-    background: #fff8ebf5;
+    background: linear-gradient(#11112f88, transparent);
   }
   .timeline.scrolled > header {
-    color: var(--ink);
-    background: var(--page);
-  }
-  .timeline.scrolled .homeLink,
-  .timeline.scrolled .links,
-  .timeline.scrolled .links a:hover,
-  .timeline.scrolled #sound:hover {
-    color: inherit;
-    text-shadow: none;
+    background: #171834fa;
   }
   .sections {
     top: 54px;
@@ -1747,7 +1783,7 @@ article .threads {
 @media (min-width: 901px) and (max-height: 720px) {
   .album {
     min-height: 0;
-    padding: 68px 0 64px;
+    padding: 68px 0 64px 5vw;
     gap: 9px;
   }
   .timeline header nav {
@@ -1760,12 +1796,10 @@ article .threads {
     height: 12px;
   }
   #inscription {
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 19px;
+    line-height: 1.35;
   }
 }
 @media (max-width: 365px) {
-  .sections [aria-current]:after {
-    inset: 7px -3px;
-  }
+  .sections { gap: 2px; }
 }
