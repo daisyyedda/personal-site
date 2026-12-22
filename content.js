@@ -1265,6 +1265,9 @@ const book = {
     ],
   ],
   images: {
+    lake: "assets/lake.jpg",
+    roses: "assets/roses.jpg",
+    hands: "assets/hands.jpg",
     Beso: "assets/Beso.jpg",
     Bird: "assets/Bird.jpg",
     Deer: "assets/Deer.jpg",
@@ -1287,6 +1290,9 @@ const book = {
     house: "assets/house.jpg",
   },
   sizes: {
+    lake: [1357, 2048],
+    roses: [1536, 2048],
+    hands: [2048, 1867],
     Beso: [1155, 1540],
     Bird: [1540, 1236],
     Deer: [1155, 1540],

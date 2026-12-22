@@ -35,6 +35,9 @@ const anchors = {
   move: "Bird",
 }
 const photos = {
+  lake: "蓝天下，站在粉色湖边抬起手",
+  roses: "坐在木桌前，望着红玫瑰",
+  hands: "相握的手，白色针织袖口",
   summerstories2: "多伦多 · The Woman in Cabin 10",
   summerstories3: "苏州 · 黄昏的光",
   summerstories4: "上海 · 车窗",
@@ -369,14 +372,14 @@ const scenes = {
   2026: ["summerstories4", "move", "从2017年到现在|一共搬了16次家"],
 }
 const topics = {
-  love: ["summerstories3", "boat", "如果生活是一件白衬衫的话，|它就是领子最上面的那颗纽扣。"],
+  love: ["hands", "boat", "如果生活是一件白衬衫的话，|它就是领子最上面的那颗纽扣。"],
   kin: [
-    "volunteer0",
+    "roses",
     "home",
     "在家的最后一晚，|爸爸妈妈把我原本八分满的行李箱|塞得满满的，|原本17kg的行李箱直接超重。",
   ],
   work: ["summerstories4", "train", "火车到站了。|我的学生时代也即将结束了。"],
-  self: ["summerstories7", "soft", "现在的我可能更像一只|在花丛里漫无目的飞舞的蝴蝶。"],
+  self: ["lake", "soft", "现在的我可能更像一只|在花丛里漫无目的飞舞的蝴蝶。"],
   ice: [
     "summerstories2",
     "summerstories",

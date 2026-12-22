@@ -1754,3 +1754,24 @@ article .threads {
     inset: 7px -3px;
   }
 }
+
+/* Let the paper frame follow each topic photo, keeping the full portrait visible. */
+#backdrop:is([data-photo="hands"], [data-photo="roses"], [data-photo="lake"]) {
+  width: fit-content;
+  height: auto;
+  max-width: 76%;
+  min-height: 0;
+  display: flex;
+}
+#backdrop:is([data-photo="hands"], [data-photo="roses"], [data-photo="lake"]) img {
+  width: auto;
+  height: auto;
+  max-height: min(43svh, 550px);
+  min-width: 0;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  #backdrop:is([data-photo="hands"], [data-photo="roses"], [data-photo="lake"]) img {
+    max-height: clamp(155px, 33svh, 310px);
+  }
+}
