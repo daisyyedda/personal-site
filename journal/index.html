@@ -18,9 +18,9 @@
     <link rel="icon" href="data:," />
     <link rel="preload" as="image" href="assets/house.jpg" />
     <title>纯儿的小屋</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="cover.css" />
-    <link rel="stylesheet" href="trails.css" />
+    <link rel="stylesheet" href="styles.css?v=26" />
+    <link rel="stylesheet" href="cover.css?v=26" />
+    <link rel="stylesheet" href="trails.css?v=26" />
   </head>
   <body>
     <div id="progress"></div>
@@ -32,8 +32,8 @@
           >主页</a
         >
         <div class="links">
-          <a id="backTrack" href="#house">全部</a><a href="#art">画册</a
-          ><button
+          <a id="backTrack" href="#house">全部</a><button class="shelfLink" onclick="threadMenu()" aria-haspopup="dialog">又见</button><a href="#art">画册</a
+          ><a class="shelfLink" href="#read">搜索</a><button
             id="sound"
             aria-pressed="false"
             aria-label="开启环境音"
@@ -48,9 +48,9 @@
       ><button onclick="backToTop()">回到页首</button>
     </footer>
     <dialog id="panel"></dialog>
-    <script src="content.js"></script>
-    <script src="cover.js"></script>
-    <script src="trails.js"></script>
-    <script src="app.js"></script>
+    <script src="content.js?v=26"></script>
+    <script src="cover.js?v=26"></script>
+    <script src="trails.js?v=26"></script>
+    <script src="app.js?v=26"></script>
   </body>
 </html>

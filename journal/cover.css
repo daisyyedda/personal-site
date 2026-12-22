@@ -5,7 +5,7 @@
 }
 @font-face {
   font-family: CoverScript;
-  src: url("assets/cover-script.woff") format("woff");
+  src: url("assets/cover-script.woff?v=26") format("woff");
   font-display: swap;
 }
 .folio {

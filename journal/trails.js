@@ -81,18 +81,47 @@ function filament(key, i) {
   </svg>`
 }
 
+const littleObject = name => `<img class="trinket" src="assets/objects/${name}.webp" alt="">`
+// First object opens a motif. The remaining objects follow its dated passages in traces.
+const reprises = {
+  ice: ["ice", "ice", "alarm", "eclipse"],
+  coffee: ["americano", "pen", "americano", "laptop", "coffee", "mountain"],
+  luggage: ["case", "case", "roof", "train", "box"],
+  snow: ["snow", "snow", "umbrella"],
+  night: ["alarm", "ice", "book", "eclipse", "alarm"],
+  summer: ["jar", "jar", "library", "camera", "badge", "cap", "compass", "wings"],
+}
+
+function stepStyle(i) {
+  const positions = [23, 76, 25, 77, 22, 75]
+  const x = positions[i % positions.length], next = positions[(i+1) % positions.length]
+  return `--x:${x}%;--run:${Math.abs(next-x)}%;--lag:-${i*1.63}s;--tilt:${i%2 ? 6 : -6}deg`
+}
+
+function echoMap(key, [name, rows]) {
+  return `<h1 class="echoTitle">${name}</h1>
+    <ol class="starWalk echoes" aria-label="${name}">${rows.map(([id, year, caption, sentence, word], i) =>
+      `<li class="episode waypoint" ${rows[i-1]?.[1] === year ? "" : 'data-mark="' + year + '"'} style="${stepStyle(i)}">
+        ${i < rows.length-1 ? filament(key,i) : ""}
+        <a class="treasure" href="#r/${id}/${key}-${i}">
+          <span class="stillLife">${littleObject(reprises[key][i+1] || reprises[key][0])}<i class="glintStar" aria-hidden="true"></i></span>
+          <time>${year}</time><h2>${esc(caption)}</h2>
+          <p>${esc(sentence).replace(esc(word), "<u>" + esc(word) + "</u>")}</p>
+          <small>《${esc(byID[id].title)}》</small>
+        </a>
+      </li>`).join("")}</ol>`
+}
+
 function walkMap(key, entries) {
   const stops = walks[key].stops
-  const positions = [23, 76, 25, 77, 22, 75]
   const items = entries.map((p, i) => {
     const [object, label, sketch] = stops[p.id] || ["book", p.title]
     const year = p.date.slice(0, 4)
     const first = entries[i-1]?.date.slice(0, 4) !== year
-    const x = positions[i % positions.length], next = positions[(i+1) % positions.length]
     const alt = sketch && images[sketch] ? art[sketch][1] : ""
     const url = "#r/" + p.id + "/scene-" + key
     return `<li class="story waypoint${alt ? " withArt" : ""}" data-id="${p.id}" ${first ? 'data-mark="' + year + '"' : ""}
-        style="--x:${x}%;--run:${Math.abs(next-x)}%;--lag:-${i*1.63}s;--tilt:${i%2 ? 6 : -6}deg">
+        style="${stepStyle(i)}">
       ${i < entries.length-1 ? filament(key, i) : ""}
       <a class="treasure" href="${url}" aria-describedby="excerpt-${p.id}" aria-label="${label}，读《${esc(p.title)}》，${p.date}">
         <span class="stillLife">
@@ -117,7 +146,7 @@ let watchWalk
 function startWalk() {
   watchWalk?.disconnect()
   if (!$(".starWalk")) return
-  for (const link of document.querySelectorAll(".treasure")) {
+  for (const link of document.querySelectorAll(".story .treasure")) {
     const peek = () => {
       if (innerWidth <= 900) return
       const line = $("#backdrop .peek")
