@@ -950,62 +950,80 @@ body:not(.cover):before {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 4.2vh, 50px);
-  padding: clamp(90px, 13vh, 154px) 0 clamp(104px, 15vh, 174px);
+  gap: clamp(11px, 1.55svh, 21px);
+  padding: max(94px, 10svh) 0 max(86px, 11svh);
   background:
-    linear-gradient(90deg, transparent 88%, #643a1410 98%, #74441a25 100%), var(--rules), #f7e6ce;
-  box-shadow:
-    1px 0 1px #693b1330,
-    8px 0 18px #85501c0d;
+    linear-gradient(90deg, transparent 91%, #78512808 98%, #78512817),
+    radial-gradient(ellipse at 18% 0%, #fffaf0, transparent 80%), #f7ecd9;
+  box-shadow: 1px 0 #69422126;
 }
+/* The frame follows the image. Flex shrink leaves room for longer excerpts. */
 #backdrop {
+  --photo-width: min(35vw, 790px);
   position: relative;
-  width: min(76%, 59vh, 660px);
-  height: min(28vw, 44vh, 550px);
-  min-height: 100px;
-  transform: rotate(-3deg);
-  background: #fffaf0;
-  padding: clamp(8px, 0.78vw, 15px);
-  box-shadow:
-    0 2px 3px #532d1426,
-    2px 9px 17px #512a151c;
+  height: min(57svh, 820px, calc(var(--photo-width) / var(--ratio)));
+  min-height: 0;
+  max-width: var(--photo-width);
+  aspect-ratio: var(--ratio);
+  margin-block: 7px;
+  cursor: zoom-in;
+  outline-offset: 11px;
 }
 #backdrop img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: 50% 56%;
-  animation: breathe 0.55s ease;
-}
-#backdrop[data-photo="summerstories7"] img {
-  object-position: 50% 74%;
-}
-#backdrop:before {
-  content: "";
   position: absolute;
-  top: 0;
-  left: 51%;
-  width: 32%;
-  height: clamp(23px, 2.4vw, 40px);
-  z-index: 1;
-  transform: translate(-50%, -51%) rotate(6deg);
-  background: repeating-linear-gradient(90deg, #88521809 0px, transparent 2px), #eed29fb8;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    98% 15%,
-    100% 25%,
-    98% 55%,
-    100% 70%,
-    99% 88%,
-    100% 100%,
-    0 100%,
-    2% 81%,
-    0 70%,
-    1% 56%,
-    0 30%,
-    2% 19%
-  );
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 0 0 5px #fffaf0, 0 0 0 6px #a3875b70, 0 4px 12px 4px #66431e0c;
+  transition: box-shadow .35s ease;
+  animation: breathe .55s ease;
+}
+#backdrop:is(:hover, :focus-visible) img {
+  box-shadow: 0 0 0 5px #fffaf0, 0 0 0 6px #a3875bb8, 0 7px 17px 4px #66431e1a;
+}
+.swallow {
+  flex: none;
+  height: clamp(14px, 1.9svh, 20px);
+  width: auto;
+  color: #9c7743;
+  pointer-events: none;
+}
+dialog:has(.photoView) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+dialog:has(.photoView)::backdrop {
+  background: #151421eb;
+}
+.photoView {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  cursor: zoom-out;
+  outline-offset: -5px;
+}
+.photoView img {
+  max-width: 96vw;
+  max-height: calc(100dvh - 110px);
+  object-fit: contain;
+}
+.photoView svg {
+  position: absolute;
+  right: max(8px, env(safe-area-inset-right));
+  top: max(4px, env(safe-area-inset-top));
+  padding: 10px;
+  width: 46px;
+  height: 46px;
+  color: #fffaf0;
 }
 @keyframes breathe {
   from {
@@ -1016,8 +1034,7 @@ body:not(.cover):before {
   flex: none;
   max-width: 89%;
   text-align: center;
-  transform: rotate(-1.4deg);
-  font: clamp(17px, min(1.48vw, 3.1vh), 28px) / 1.8 var(--hand);
+  font: clamp(17px, min(1.48vw, 3.1vh), 28px) / 1.7 var(--hand);
   letter-spacing: 0.025em;
   color: var(--blue);
 }
@@ -1034,7 +1051,7 @@ body:not(.cover):before {
   position: absolute;
   left: 9%;
   right: 9%;
-  bottom: clamp(20px, 5vh, 68px);
+  bottom: clamp(16px, 3.6vh, 68px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1378,17 +1395,16 @@ article .threads {
     position: relative;
     height: auto;
     min-height: 0;
-    gap: 17px;
-    padding: 85px 0 10px;
+    gap: 11px;
+    padding: 68px 0 10px;
     width: 100%;
-    background: linear-gradient(0deg, #74441a18, transparent 12%), var(--rules), #f7e6ce;
+    background: linear-gradient(#fff8eb, #f7ecda);
     box-shadow: 0 1px 2px #61361220;
   }
   #backdrop {
-    width: min(75%, 400px);
-    height: clamp(145px, min(51vw, 26svh), 268px);
+    --photo-width: min(82vw, 540px);
+    height: min(clamp(206px, 46svh, 530px), calc(var(--photo-width) / var(--ratio)));
     flex-shrink: 0;
-    transform: rotate(-2.4deg);
   }
   #inscription {
     font-size: clamp(16px, 4.4vw, 22px);
@@ -1693,7 +1709,7 @@ article .threads {
     height: 54px;
   }
   .timeline > header {
-    background: #f7e6cee8;
+    background: #fff8ebf5;
   }
   .timeline.scrolled > header {
     color: var(--ink);
@@ -1728,11 +1744,11 @@ article .threads {
     width: 19px;
   }
 }
-@media (min-width: 901px) and (max-height: 540px) {
+@media (min-width: 901px) and (max-height: 720px) {
   .album {
     min-height: 0;
-    padding: 64px 0 60px;
-    gap: 14px;
+    padding: 68px 0 64px;
+    gap: 9px;
   }
   .timeline header nav {
     height: 56px;
@@ -1740,9 +1756,8 @@ article .threads {
   .railYears {
     bottom: 8px;
   }
-  #backdrop {
-    width: min(63%, 47vh);
-    min-height: 65px;
+  .swallow {
+    height: 12px;
   }
   #inscription {
     font-size: 16px;
@@ -1752,26 +1767,5 @@ article .threads {
 @media (max-width: 365px) {
   .sections [aria-current]:after {
     inset: 7px -3px;
-  }
-}
-
-/* Let the paper frame follow each topic photo, keeping the full portrait visible. */
-#backdrop:is([data-photo="hands"], [data-photo="roses"], [data-photo="lake"]) {
-  width: fit-content;
-  height: auto;
-  max-width: 76%;
-  min-height: 0;
-  display: flex;
-}
-#backdrop:is([data-photo="hands"], [data-photo="roses"], [data-photo="lake"]) img {
-  width: auto;
-  height: auto;
-  max-height: min(43svh, 550px);
-  min-width: 0;
-  object-fit: contain;
-}
-@media (max-width: 900px) {
-  #backdrop:is([data-photo="hands"], [data-photo="roses"], [data-photo="lake"]) img {
-    max-height: clamp(155px, 33svh, 310px);
   }
 }
