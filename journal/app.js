@@ -503,7 +503,6 @@ function timeline(k = "all") {
     records.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
   }
   const years = [...new Set(records.map(([d]) => d.slice(0, 4)))]
-  const navIcons = {all: "book", ...Object.fromEntries(Object.entries(walks).map(([key, walk]) => [key, walk.charm[0]]))}
   let previous = ""
   main.innerHTML = `<div class="journey" ${special ? 'data-walk="echo"' : walk ? `data-walk="${track}"` : ""}>
  <aside class="album">
@@ -519,10 +518,10 @@ function timeline(k = "all") {
  ${Object.entries(paths)
    .map(
      ([key, [name]]) =>
-       `<a href="${shortURL(key)}" ${track === key ? 'aria-current="page"' : ""}>${littleObject(navIcons[key])}${name}</a>`,
+       `<a href="${shortURL(key)}" ${track === key ? 'aria-current="page"' : ""}>${name}</a>`,
    )
    .join("")}
- <button onclick="threadMenu()" class="traceMenu" aria-haspopup="dialog" ${special ? 'aria-current="page"' : ""}>${littleObject('jar')}又见</button>
+ <button onclick="threadMenu()" class="traceMenu" aria-haspopup="dialog" ${special ? 'aria-current="page"' : ""}>又见</button>
  <a class="glass" aria-label="搜索随笔" href="#read">${littleObject('lens')}</a>
  </nav>
  <div class="smallYears">${years.map((y) => `<button data-year="${y}" onclick="goYear(this.dataset.year)">${y}</button>`).join("")}</div>
@@ -776,9 +775,11 @@ function gallery() {
     }
   }
 }
+const homeLink = $("header .homeLink")
+const dialogHome = homeLink.outerHTML
 function dialog(html, label = "画廊") {
   panel.innerHTML =
-    `<div class="row dialogNav">${$("header .homeLink").outerHTML}<div class="tag">${label}</div><button class="close" aria-label="关闭" onclick="panel.close()">×</button></div>` +
+    `<div class="row dialogNav">${dialogHome}<div class="tag">${label}</div><button class="close" aria-label="关闭" onclick="panel.close()">×</button></div>` +
     html
   panel.setAttribute("aria-label", label)
   if (!panel.open) panel.showModal()
@@ -909,6 +910,7 @@ addEventListener(
   { passive: true },
 )
 function render() {
+  if (route) pos[route] = scrollY
   if (panel.open) panel.close()
   $(".passing")?.remove()
   const leaf = $("#main .folio")
@@ -939,8 +941,8 @@ function render() {
   $('meta[name="theme-color"]').content = isTimeline || onShelf ? "#1a1b3c" : v === "cover" ? "#faf6eb" : "#faf8f7"
   if (v === "cover") {
     track = "all"
-    backpath = "#house"
-    backText = "时间线"
+    backpath = "#cover"
+    backText = "主页"
     main.innerHTML = frontispiece()
     enterRoom($(".folio"))
     $(".folio .moon").onclick = toggleSound
@@ -969,6 +971,23 @@ function render() {
     backpath = shortURL(track)
     backText = "「" + paths[track][0] + "」"
   }
+  // Remember the source per history entry, since one essay can appear on several paths.
+  const reading = v === "r" || v === "w"
+  if (reading) {
+    const from = history.state?.journalReturn
+    if (from?.article === route) {
+      ;({ track, backpath, backText } = from)
+      pos[backpath.slice(1)] = from.top
+      if (backpath === "#read") jump = from.query
+    } else {
+      const top = pos[backpath.slice(1)] || 0
+      const query = backpath === "#read" ? jump : ""
+      history.replaceState({ ...history.state, journalReturn: { article: route, track, backpath, backText, top, query } }, "")
+    }
+  }
+  homeLink.setAttribute("href", reading ? backpath : "#cover")
+  homeLink.querySelector("span").textContent = reading ? "返回" : "主页"
+  homeLink.setAttribute("aria-label", reading ? "返回" + backText : "回到主页")
   $("#backTrack").href = onShelf ? "#house" : shortURL(track)
   $("#backTrack").textContent = onShelf || track === "all" ? "全部" : (traces[track] || paths[track])[0]
   document
