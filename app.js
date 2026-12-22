@@ -506,7 +506,13 @@ function timeline(k = "all") {
   const years = [...new Set(records.map(([d]) => d.slice(0, 4)))]
   let previous = ""
   main.innerHTML = `<div class="journey">
- <aside class="album"><div id="backdrop"></div><div id="inscription"></div>
+ <aside class="album">
+ <button type="button" id="backdrop" onclick="enlargePhoto(this.dataset.photo)"></button>
+ <svg class="swallow" viewBox="0 0 148 22" aria-hidden="true" fill="currentColor">
+   <path d="M0 12l51-.55v1.1zm148 0-51-.55v1.1z"/>
+   <path d="M58 15l11-4Q64 5 61 1q11 4 15 8 4-4 8-2l6-1-6 3q-1 3-7 4-3 5-12 8l6-8-12 5 7-5z"/>
+ </svg>
+ <div id="inscription"></div>
  <div class="railYears">${years.map((y) => `<button data-year="${y}" onclick="goYear(this.dataset.year)">${y}</button>`).join("")}</div></aside>
  <section class="journal"><nav class="sections">
  ${Object.entries(paths)
@@ -575,9 +581,13 @@ function syncYears() {
     .forEach((b) => b.setAttribute("aria-current", String(b.dataset.year === y)))
   if (innerWidth <= 900 && $("#backdrop").dataset.photo && scrollY > 50) return
   const [photo, id, line] = chapterScene(y)
-  if ($("#backdrop").dataset.photo !== photo) {
-    $("#backdrop").innerHTML = pic(photo, photos[photo])
-    $("#backdrop").dataset.photo = photo
+  const frame = $("#backdrop")
+  if (frame.dataset.photo !== photo) {
+    const [width, height] = book.sizes[photo]
+    frame.style.setProperty("--ratio", width / height)
+    frame.setAttribute("aria-label", "放大照片，" + photos[photo])
+    frame.innerHTML = pic(photo, photos[photo])
+    frame.dataset.photo = photo
   }
   $("#inscription").innerHTML =
     `<a href="#r/${id}/quote-${y}" title="《${byID[id].title}》">${esc(line).replaceAll("|", "<br>")}</a>`
@@ -728,6 +738,16 @@ function dialog(html, label = "画廊") {
   if (!panel.open) panel.showModal()
   panel.scrollTop = 0
   panel.querySelector(".close").focus({ preventScroll: true })
+}
+function enlargePhoto(k) {
+  panel.innerHTML = `<button type="button" class="photoView" aria-label="关闭大图" onclick="panel.close()">
+    ${pic(k, photos[k])}
+    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19"/>
+    </svg>
+  </button>`
+  panel.setAttribute("aria-label", photos[k])
+  panel.showModal()
 }
 function detail(k) {
   if (!images[k]) return
