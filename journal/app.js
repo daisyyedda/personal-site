@@ -507,6 +507,7 @@ function timeline(k = "all") {
   let previous = ""
   main.innerHTML = `<div class="journey">
  <aside class="album">
+ <div class="fireflies" aria-hidden="true">${[[7,37],[14,65],[37,13],[44,79],[89,22],[92,60],[84,81],[6,74],[69,8],[33,86],[56,76]].map(([x, y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i*1.7}s;--period:${9+i%5}s"></i>`).join("")}</div>
  <button type="button" id="backdrop" onclick="enlargePhoto(this.dataset.photo)"></button>
  <svg class="swallow" viewBox="0 0 148 22" aria-hidden="true" fill="currentColor">
    <path d="M0 12l51-.55v1.1zm148 0-51-.55v1.1z"/>
@@ -785,7 +786,7 @@ $("#about").onclick = () =>
   dialog(
     `<p>“几个月之前的我：热爱音乐，热爱弹琴，热爱绘画，热爱写作，热爱读书，热爱表演……热爱与艺术有关的一切。”</p><a class="lin" href="#r/me">《我》　2023.10.14</a>
 <p>文字、画与照片来自叶纯的公众号「纯儿的小屋」和个人网站。文章里的日期为发表或记录时间。</p>
-<p>封面的行李箱是 AI 生成的插画，画册里收录的是叶纯的手绘原作。</p>
+<p>封面的行李箱和时间线的窗景是 AI 生成的插画，画册里收录的是叶纯的手绘原作。</p>
 <p>部分文字按截图整理，配图有所删节。两篇无题随笔暂用内容命名。配乐只保留曲名，页面的环境音为合成音。</p>`,
     siteTitle,
   )
@@ -794,7 +795,7 @@ let ac = null,
 const sound = $("#sound")
 sound.innerHTML = [9, 19, 28, 13, 22, 10]
   .map((n, i) => `<b style="--n:${n}px;--d:-${i * 0.41}s"></b>`)
-  .join("")
+  .join("") + musicMoon("journal")
 function chime() {
   if (!ac || !sound.classList.contains("on")) return
   let now = ac.currentTime
@@ -884,6 +885,7 @@ function render() {
   const isTimeline = ["house", "map", "thread"].includes(v)
   if (leaf?.dataset.stage === "open" && isTimeline && !reduced.matches) stepThrough(leaf)
   document.body.className = isTimeline ? "timeline" : v === "cover" ? "cover" : ""
+  $('meta[name="theme-color"]').content = isTimeline ? "#1a1b3c" : v === "cover" ? "#faf6eb" : "#faf8f7"
   if (v === "cover") {
     track = "all"
     backpath = "#house"

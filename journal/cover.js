@@ -51,13 +51,37 @@ function enterRoom(leaf) {
   }
 }
 
-// 封面。notes 里每一行是一条批注，依次指定栏目、桌面和手机坐标、文字角度、两条曲线和落点。
-function frontispiece() {
-  const music = `
+const music = `
    <path d="M8 17Q8 10 7 6L20 2Q19.5 9 21 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M8 6L20 2L20 5L8 8.5Z"/>
    <ellipse cx="5" cy="18" rx="4" ry="2.7" transform="rotate(-23 5 18)"/>
    <ellipse cx="18" cy="15" rx="4" ry="2.7" transform="rotate(-23 18 15)"/>`
+
+function musicMoon(prefix) {
+  return `<svg class="luna" aria-hidden="true" viewBox="0 0 64 64" fill="none">
+    <defs>
+     <linearGradient id="${prefix}-moonlight" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#fffce4"/><stop offset=".58" stop-color="#ffe6a1"/><stop offset="1" stop-color="#efaa6a"/>
+     </linearGradient>
+     <pattern id="${prefix}-lunar-ink" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V3" stroke="#98512b" stroke-width=".6"/>
+     </pattern>
+     <path id="${prefix}-crescent" d="M32 9C6 10 2 49 29 54Q47 57 54 39C38 53 13 31 32 9Z"/>
+     <path id="${prefix}-spark" d="M0-7Q.65-.7 4.8 0Q.7.7 0 7Q-.65.6-4.8 0Q-.7-.7 0-7" fill="#fff9d8"/>
+    </defs>
+    <use href="#${prefix}-crescent" fill="url(#${prefix}-moonlight)" stroke="#fff2c9" stroke-width=".9"/>
+    <use href="#${prefix}-crescent" fill="url(#${prefix}-lunar-ink)" opacity=".56"/>
+    <path d="M20 17Q2 40 30 52M24 12Q14 16 11 25M36 55Q47 54 52 46" stroke="#fff5c8" stroke-linecap="round"/>
+    <g transform="translate(29 22) scale(.65)" fill="currentColor">${music}</g>
+    <use href="#${prefix}-spark" transform="translate(46 15)"/>
+    <use href="#${prefix}-spark" transform="translate(54 25) scale(.52)"/>
+    <use href="#${prefix}-spark" transform="translate(10 46) scale(.44)"/>
+    <g fill="#fff4cb"><circle cx="35" cy="16" r="1"/><circle cx="52" cy="32" r="1"/><circle cx="16" cy="52" r=".85"/></g>
+   </svg>`
+}
+
+// 封面。notes 里每一行是一条批注，依次指定栏目、桌面和手机坐标、文字角度、两条曲线和落点。
+function frontispiece() {
   const hint = `<span class="tapHint" aria-hidden="true">
     <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round">
       <path fill="#fff1cb" stroke-width="1.55" d="M19 3C12 -1 2 4 2 13C2 21 10 26 18 23C26 20 26 8 20 4Q16 1 11 3"/>
@@ -124,26 +148,7 @@ function frontispiece() {
  ${bedroom()}
  <button class="moon" type="button" aria-label="开启环境音" aria-pressed="false">
   <span class="orbit" aria-hidden="true">
-   <svg class="luna" viewBox="0 0 64 64" fill="none">
-    <defs>
-     <linearGradient id="moonlight" x1="0" y1="0" x2=".9" y2="1">
-      <stop stop-color="#fffce4"/><stop offset=".58" stop-color="#ffe6a1"/><stop offset="1" stop-color="#efaa6a"/>
-     </linearGradient>
-     <pattern id="lunar-ink" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-      <path d="M1 0V3" stroke="#98512b" stroke-width=".6"/>
-     </pattern>
-     <path id="crescent" d="M32 9C6 10 2 49 29 54Q47 57 54 39C38 53 13 31 32 9Z"/>
-     <path id="spark" d="M0-7Q.65-.7 4.8 0Q.7.7 0 7Q-.65.6-4.8 0Q-.7-.7 0-7" fill="#fff9d8"/>
-    </defs>
-    <use href="#crescent" fill="url(#moonlight)" stroke="#fff2c9" stroke-width=".9"/>
-    <use href="#crescent" fill="url(#lunar-ink)" opacity=".56"/>
-    <path d="M20 17Q2 40 30 52M24 12Q14 16 11 25M36 55Q47 54 52 46" stroke="#fff5c8" stroke-linecap="round"/>
-    <g transform="translate(29 22) scale(.65)" fill="currentColor">${music}</g>
-    <use href="#spark" transform="translate(46 15)"/>
-    <use href="#spark" transform="translate(54 25) scale(.52)"/>
-    <use href="#spark" transform="translate(10 46) scale(.44)"/>
-    <g fill="#fff4cb"><circle cx="35" cy="16" r="1"/><circle cx="52" cy="32" r="1"/><circle cx="16" cy="52" r=".85"/></g>
-   </svg>
+   ${musicMoon("room")}
    <svg class="sky-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0"/></svg>
   </span>
   <svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${music}</svg>
