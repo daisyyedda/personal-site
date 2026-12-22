@@ -1,35 +1,13 @@
-// The two halves meet at the rear hinge. The front artwork spans the seam.
 function bedroom() {
   return `<div class="bedroom">
     <div class="room-camera" aria-hidden="true">
       <div class="room-wall"></div>
-      <div class="trunk">
-        <div class="floor-shadow"></div>
-        <div class="tray"></div>
-        <div class="end left"></div><div class="end right"></div>
-        <div class="front">
-          <svg class="paper-tag" viewBox="0 0 118 124">
-            <path d="M23 43Q-5 -7 14 3Q29 6 23 43" fill="none" stroke="#e6ae66" stroke-width="3"/>
-            <g transform="rotate(-22 30 40)">
-              <path d="M12 51L21 32H39L63 44V106H5V51Z" fill="#ffdda1" stroke="#9a643e"/>
-              <circle cx="26" cy="40" r="4" fill="#663e28" stroke="#ce984a"/>
-              <path d="M8 58H60M8 77H60M8 96H60" stroke="#a1795a" opacity=".35"/>
-              <text x="11" y="83" fill="#232457" font-size="24" font-family="Pen, cursive">17 kg</text>
-            </g>
-          </svg>
-        </div>
-        <div class="hinge">
-          <div class="lining"></div><div class="leather"></div>
-          <div class="end left"></div><div class="end right"></div>
-          <div class="front"></div>
-        </div>
-      </div>
     </div>
     <button type="button" class="approach" aria-label="走近行李箱">
       <span class="glint" aria-hidden="true"></span>
       <span class="room-hint">走近看看</span>
     </button>
-    <a class="read-now" href="#house">随笔 <span aria-hidden="true">↗</span></a>
+    <a class="read-now" href="#house">随笔</a>
   </div>
   <button type="button" class="room-back">← 房间</button>`
 }
@@ -75,6 +53,11 @@ function enterRoom(leaf) {
 
 // 封面。notes 里每一行是一条批注，依次指定栏目、桌面和手机坐标、文字角度、两条曲线和落点。
 function frontispiece() {
+  const music = `
+   <path d="M8 17Q8 10 7 6L20 2Q19.5 9 21 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M8 6L20 2L20 5L8 8.5Z"/>
+   <ellipse cx="5" cy="18" rx="4" ry="2.7" transform="rotate(-23 5 18)"/>
+   <ellipse cx="18" cy="15" rx="4" ry="2.7" transform="rotate(-23 18 15)"/>`
   const hint = `<span class="tapHint" aria-hidden="true">
     <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round">
       <path fill="#fff1cb" stroke-width="1.55" d="M19 3C12 -1 2 4 2 13C2 21 10 26 18 23C26 20 26 8 20 4Q16 1 11 3"/>
@@ -141,14 +124,29 @@ function frontispiece() {
  ${bedroom()}
  <button class="moon" type="button" aria-label="开启环境音" aria-pressed="false">
   <span class="orbit" aria-hidden="true">
-   <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0"/></svg>
+   <svg class="luna" viewBox="0 0 64 64" fill="none">
+    <defs>
+     <linearGradient id="moonlight" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#fffce4"/><stop offset=".58" stop-color="#ffe6a1"/><stop offset="1" stop-color="#efaa6a"/>
+     </linearGradient>
+     <pattern id="lunar-ink" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V3" stroke="#98512b" stroke-width=".6"/>
+     </pattern>
+     <path id="crescent" d="M32 9C6 10 2 49 29 54Q47 57 54 39C38 53 13 31 32 9Z"/>
+     <path id="spark" d="M0-7Q.65-.7 4.8 0Q.7.7 0 7Q-.65.6-4.8 0Q-.7-.7 0-7" fill="#fff9d8"/>
+    </defs>
+    <use href="#crescent" fill="url(#moonlight)" stroke="#fff2c9" stroke-width=".9"/>
+    <use href="#crescent" fill="url(#lunar-ink)" opacity=".56"/>
+    <path d="M20 17Q2 40 30 52M24 12Q14 16 11 25M36 55Q47 54 52 46" stroke="#fff5c8" stroke-linecap="round"/>
+    <g transform="translate(29 22) scale(.65)" fill="currentColor">${music}</g>
+    <use href="#spark" transform="translate(46 15)"/>
+    <use href="#spark" transform="translate(54 25) scale(.52)"/>
+    <use href="#spark" transform="translate(10 46) scale(.44)"/>
+    <g fill="#fff4cb"><circle cx="35" cy="16" r="1"/><circle cx="52" cy="32" r="1"/><circle cx="16" cy="52" r=".85"/></g>
+   </svg>
+   <svg class="sky-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0"/></svg>
   </span>
-  <svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-   <path d="M8 17Q8 10 7 6L20 2Q19.5 9 21 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M8 6L20 2L20 5L8 8.5Z"/>
-   <ellipse cx="5" cy="18" rx="4" ry="2.7" transform="rotate(-23 5 18)"/>
-   <ellipse cx="18" cy="15" rx="4" ry="2.7" transform="rotate(-23 18 15)"/>
-  </svg>
+  <svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${music}</svg>
  </button>
  <div class="fireflies" aria-hidden="true">
  ${lights.map(([x,y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i * 1.7}s;--period:${8 + i % 5}s"></i>`).join("")}
@@ -166,8 +164,50 @@ function frontispiece() {
       Q1404 885 1415 883 L1493 868 Q1504 867 1504 886 L1498 893 1424 921 1416 920
       1152 986 1148 988 1108 997 1103 991 1089 992 1086 988Z"/>
    </clipPath>
+   <clipPath id="trunk-base">
+    <polygon points="0,536 1536,440 1536,838 1070,966 1070,1024 0,1024"/>
+   </clipPath>
+   <clipPath id="trunk-wall"><polygon points="0,0 1536,0 1536,441 0,537"/></clipPath>
+   <clipPath id="ballpoint"><polygon points="1070,967 1536,839 1536,1024 1070,1024"/></clipPath>
+   <clipPath id="lid-surface">
+    <polygon points="195,524 200,491 219,467 253,458 1197,399 1251,408 1274,431 1407,605 1410,631 1393,652 1360,664 375,729 331,723 306,701"/>
+   </clipPath>
+   <linearGradient id="binding" x2="0" y2="1">
+    <stop stop-color="#f5c68f"/><stop offset=".14" stop-color="#47325c"/><stop offset=".76" stop-color="#251943"/><stop offset=".94" stop-color="#d5a886"/><stop offset="1" stop-color="#43284c"/>
+   </linearGradient>
+   <linearGradient id="brass" x2=".8" y2="1">
+    <stop stop-color="#fff0c9"/><stop offset=".2" stop-color="#b48268"/><stop offset=".44" stop-color="#ffdda8"/><stop offset=".8" stop-color="#a57868"/><stop offset="1" stop-color="#f5c78b"/>
+   </linearGradient>
+   <g id="buckle" stroke="#402445" stroke-width="3">
+    <path fill="url(#brass)" d="M-42-28Q-43-36-33-37H34Q42-37 42-29V3H-42Z"/>
+    <rect x="-23" y="-26" width="46" height="37" rx="5" fill="url(#brass)"/>
+    <path d="M-20-18H20M-20-10H20M-19 4H20" stroke-width="2"/>
+    <circle cx="-33" cy="-15" r="3" fill="#ffdcaa"/><circle cx="33" cy="-15" r="3" fill="#ffdcaa"/>
+   </g>
+   <image id="ink-original" href="${images.house}" width="1536" height="1024" clip-path="url(#suitcase-silhouette)"/>
   </defs>
-  <image href="${images.house}" width="1536" height="1024" clip-path="url(#suitcase-silhouette)"/>
+  <!-- A single drawing supplies the inside, the handle, all four stamps and the tag. -->
+  <use href="#ink-original" clip-path="url(#trunk-base)"/>
+  <use class="loose-pen" href="#ink-original" clip-path="url(#ballpoint)"/>
+  <g transform="rotate(-3.576 0 536)">
+   <g class="unfold">
+    <use href="#ink-original" transform="rotate(3.576 0 536)" clip-path="url(#trunk-wall)"/>
+   </g>
+   <g class="fold">
+    <g transform="rotate(3.576 0 536)">
+     <path fill="#33214d" stroke="#37203a" stroke-width="5" d="M195 524Q195 465 254 458L1197 399Q1255 394 1274 431L1407 605Q1428 681 1365 697L389 763Q311 773 298 724Z"/>
+     <g clip-path="url(#lid-surface)">
+      <image href="assets/swallow.jpg" width="1536" height="1024" transform="matrix(.727 -.047 .155 .268 155 457)"/>
+     </g>
+     <path fill="#242049" stroke="#f7c58d" stroke-width="4" d="M195 517L307 699Q321 729 378 727L1355 663Q1402 659 1411 618L1413 649Q1409 694 1357 700L376 766Q312 769 296 726L214 552Z"/>
+     <path fill="url(#binding)" stroke="#cd976d" stroke-width="3" d="M307 700Q321 729 378 727L1355 663Q1402 659 1411 618L1413 649Q1409 694 1357 700L376 766Q312 769 296 726Z"/>
+     <path d="M215 519L319 703Q336 725 377 718L1357 655Q1418 642 1391 604L1262 436Q1241 401 1190 408L253 467Q196 475 215 519Z" stroke="#fbd1a1" fill="none" stroke-width="3" stroke-dasharray="10 5"/>
+     <path d="M295 680L319 707Q330 725 376 725L377 760Q304 773 292 717ZM1362 662Q1399 655 1411 619L1412 655Q1402 691 1363 695Z" fill="url(#brass)" stroke="#422549" stroke-width="3"/>
+     <use href="#buckle" transform="translate(539 766) rotate(-3.8)"/>
+     <use href="#buckle" transform="translate(1191 722) rotate(-3.8)"/>
+    </g>
+   </g>
+  </g>
  </svg>
  <svg class="ink" aria-hidden="true" viewBox="0 0 921 614">${notes.map(([key, x, y, mx, my, t, d, m, cx, cy]) => `<g class="${key === "love" ? "stitch" : ""}"><path pathLength="1" class="wide" d="${d}"/><path pathLength="1" class="narrow" d="${m}"/><circle cx="${cx}" cy="${cy}" r="3.5"/></g>`).join("")}</svg>
  ${notes.map(([k, x, y, mx, my, t]) => `<a class="caption" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--tilt:${t}deg" href="${shortURL(k)}">${paths[k][0]}</a>`).join("")}
