@@ -1,0 +1,6 @@
+# Keep old portfolio deep links available and send the Netlify homepage to the journal.
+[[redirects]]
+  from = "https://daisy-ye.netlify.app/"
+  to = "https://daisy-ye.com/#house"
+  status = 302
+  force = true
