@@ -859,13 +859,14 @@ function render() {
     current = ""
   }
   const isTimeline = ["house", "map", "thread"].includes(v)
-  if (leaf && isTimeline && !reduced.matches) stepThrough(leaf)
+  if (leaf?.dataset.stage === "open" && isTimeline && !reduced.matches) stepThrough(leaf)
   document.body.className = isTimeline ? "timeline" : v === "cover" ? "cover" : ""
   if (v === "cover") {
     track = "all"
     backpath = "#house"
     backText = "时间线"
     main.innerHTML = frontispiece()
+    enterRoom($(".folio"))
     $(".folio .moon").onclick = toggleSound
     syncSound()
   } else if (isTimeline) {

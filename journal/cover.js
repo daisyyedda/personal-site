@@ -1,3 +1,78 @@
+// The two halves meet at the rear hinge. The front artwork spans the seam.
+function bedroom() {
+  return `<div class="bedroom">
+    <div class="room-camera" aria-hidden="true">
+      <div class="room-wall"></div>
+      <div class="trunk">
+        <div class="floor-shadow"></div>
+        <div class="tray"></div>
+        <div class="end left"></div><div class="end right"></div>
+        <div class="front">
+          <svg class="paper-tag" viewBox="0 0 118 124">
+            <path d="M23 43Q-5 -7 14 3Q29 6 23 43" fill="none" stroke="#e6ae66" stroke-width="3"/>
+            <g transform="rotate(-22 30 40)">
+              <path d="M12 51L21 32H39L63 44V106H5V51Z" fill="#ffdda1" stroke="#9a643e"/>
+              <circle cx="26" cy="40" r="4" fill="#663e28" stroke="#ce984a"/>
+              <path d="M8 58H60M8 77H60M8 96H60" stroke="#a1795a" opacity=".35"/>
+              <text x="11" y="83" fill="#232457" font-size="24" font-family="Pen, cursive">17 kg</text>
+            </g>
+          </svg>
+        </div>
+        <div class="hinge">
+          <div class="lining"></div><div class="leather"></div>
+          <div class="end left"></div><div class="end right"></div>
+          <div class="front"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="approach" aria-label="走近行李箱">
+      <span class="glint" aria-hidden="true"></span>
+      <span class="room-hint">走近看看</span>
+    </button>
+    <a class="read-now" href="#house">随笔 <span aria-hidden="true">↗</span></a>
+  </div>
+  <button type="button" class="room-back">← 房间</button>`
+}
+
+function enterRoom(leaf) {
+  const approach = leaf.querySelector(".approach")
+  const back = leaf.querySelector(".room-back")
+  const room = leaf.querySelector(".bedroom")
+  const inside = leaf.querySelector(".case")
+  let reveal
+
+  function show(stage) {
+    clearTimeout(reveal)
+    const open = stage === "open"
+    const near = stage === "near"
+    leaf.dataset.stage = stage
+    inside.inert = !open
+    room.inert = open || stage === "opening"
+    approach.setAttribute("aria-label", near ? "打开行李箱" : "走近行李箱")
+    approach.querySelector(".room-hint").textContent = near ? "打开" : "走近看看"
+    if (stage === "opening") {
+      reveal = setTimeout(() => {
+        if (leaf.isConnected) show("open")
+      }, 1580)
+    } else if (open) {
+      inside.querySelector(".portal").focus({ preventScroll: true })
+    } else {
+      approach.focus({ preventScroll: true })
+    }
+  }
+  approach.onclick = () => {
+    if (leaf.dataset.stage === "room") show("near")
+    else if (leaf.dataset.stage === "near") show(reduced.matches ? "open" : "opening")
+  }
+  back.onclick = () => show("room")
+  room.onclick = (event) => {
+    if (event.target === room && leaf.dataset.stage === "near") show("room")
+  }
+  leaf.onkeydown = (event) => {
+    if (event.key === "Escape" && !panel.open) show("room")
+  }
+}
+
 // 封面。notes 里每一行是一条批注，依次指定栏目、桌面和手机坐标、文字角度、两条曲线和落点。
 function frontispiece() {
   const hint = `<span class="tapHint" aria-hidden="true">
@@ -62,7 +137,8 @@ function frontispiece() {
     [29, 9], [32, 87], [41, 69], [60, 18], [65, 83], [75, 12],
     [81, 47], [89, 78], [93, 38], [96, 63], [84, 90],
   ]
-  return `<div class="folio" role="region" aria-label="主页">
+  return `<div class="folio" role="region" aria-label="纯儿的小屋" data-stage="room">
+ ${bedroom()}
  <button class="moon" type="button" aria-label="开启环境音" aria-pressed="false">
   <span class="orbit" aria-hidden="true">
    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0"/></svg>
@@ -77,7 +153,7 @@ function frontispiece() {
  <div class="fireflies" aria-hidden="true">
  ${lights.map(([x,y], i) => `<i style="left:${x}%;top:${y}%;--delay:-${i * 1.7}s;--period:${8 + i % 5}s"></i>`).join("")}
  </div>
- <div class="case">
+ <div class="case" inert>
  <svg class="keepsake" viewBox="0 0 1536 1024" role="img" aria-label="暮色里的圆珠笔画，17 kg 的行李箱里是一间洒满夕阳的卧室">
   <defs>
    <clipPath id="suitcase-silhouette">
