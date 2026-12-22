@@ -102,7 +102,7 @@
   --shift: 144;
 }
 .moon .note,
-.orbit svg {
+.orbit .sky-star {
   position: absolute;
   filter: drop-shadow(0 1px 2px #34346b99);
   transition: opacity .4s, transform .4s;
@@ -113,7 +113,7 @@
   width: clamp(14px, 1.25vw, 21px);
   transform: rotate(-12deg);
 }
-.orbit svg {
+.orbit .sky-star {
   width: clamp(7px, 12%, 13px);
   top: 12%;
   left: 18%;
@@ -125,7 +125,7 @@
 .moon[aria-pressed="true"] .orbit {
   animation-play-state: running;
 }
-.moon[aria-pressed="true"] .orbit svg {
+.moon[aria-pressed="true"] .orbit .sky-star {
   opacity: 1;
 }
 .moon[aria-pressed="true"] .note {
@@ -699,18 +699,67 @@ body.cover {
   .folio[data-stage="near"] { --aim: 58%; }
 }
 .folio:is([data-stage="opening"], [data-stage="open"]) { --aim: 63%; }
+/* The same drawing stays on the floor as the camera moves. Its visual centre
+   when closed is (803, 711) in the 1536 by 1024 illustration. */
 .folio:not([data-stage="open"]) .case {
-  visibility: hidden;
+  --size: calc(var(--bag) * var(--camera) * 1.26);
+  position: absolute;
+  z-index: 1;
+  width: var(--size);
+  left: calc(50% - var(--size) * .523);
+  top: calc(var(--aim) - var(--size) * .463);
+  margin: 0;
   pointer-events: none;
+  transition: width var(--push), top var(--push), left var(--push);
+  animation: none;
 }
-.folio:not([data-stage="open"]) .case,
-.folio:not([data-stage="open"]) .case * {
-  animation: none !important;
+.folio:not([data-stage="open"]) .case > :not(.keepsake) {
+  display: none;
 }
+.folio:not([data-stage="open"]) .case:before {
+  content: "";
+  position: absolute;
+  inset: 67% 10% 10% 16%;
+  border-radius: 20%;
+  transform: rotate(-4deg) skewX(21deg);
+  background: #220d2aec;
+  box-shadow: 0 1.3vmin 1.8vmin #210619a8;
+  filter: blur(1vmin);
+}
+.folio[data-stage="opening"] .case {
+  width: var(--span);
+  left: calc(50% - var(--span) / 2);
+  top: calc(50% + 1.5svh - var(--span) / 3);
+  transition: width 1.4s ease-in-out, top 1.4s ease-in-out, left 1.4s ease-in-out;
+}
+.folio[data-stage="opening"] .case:before,
+.folio[data-stage="opening"] .bedroom {
+  opacity: 0;
+  transition: opacity .84s .7s ease-in-out;
+}
+/* Both faces rotate about the slanted rear rim, exchanging at edge-on. */
+.fold, .unfold {
+  transform-origin: 0 536px;
+  transform-box: view-box;
+}
+.unfold { transform: scaleY(.001) skewX(5deg); }
+.loose-pen { opacity: 0; }
+.folio:is([data-stage="opening"], [data-stage="open"]) .fold {
+  transform: scaleY(.001) skewX(-28deg);
+  transition: transform .45s ease-in;
+}
+.folio:is([data-stage="opening"], [data-stage="open"]) .unfold {
+  transform: scaleY(1) skewX(0deg);
+  transition: transform .78s .45s cubic-bezier(.15,.61,.32,1);
+}
+.folio:is([data-stage="opening"], [data-stage="open"]) .loose-pen {
+  opacity: 1;
+  transition: opacity .58s .92s;
+}
+.folio[data-stage="open"] .fold { display: none; }
 .bedroom {
   position: absolute;
   inset: 0;
-  z-index: 2;
   overflow: hidden;
   background: #35233d;
   color: #fff4d5;
@@ -743,24 +792,28 @@ body.cover {
 }
 .folio .fireflies { z-index: 3; }
 .folio .moon { z-index: 4; }
+.orbit .luna { display: none; }
+.folio:not([data-stage="open"]) :is(.moon, .orbit):before,
+.folio:not([data-stage="open"]) .sky-star { display: none; }
 .folio:not([data-stage="open"]) .moon {
   top: var(--inset);
   right: var(--edge);
   left: auto;
-  width: 44px;
-  height: 44px;
-  transform: none;
+  width: clamp(48px, 4vw, 66px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(10%, -7%);
+  color: #ffefbd;
+  background: radial-gradient(circle, #ffcf6338, transparent 69%);
+  filter: drop-shadow(0 1px 3px #250d33);
 }
-.folio:not([data-stage="open"]) .moon:before { display: none; }
-.folio:not([data-stage="open"]) .orbit:before {
-  inset: 7px;
-  background: #ffedb8;
-  --crescent: radial-gradient(circle at 30% 33%, transparent 46%, black 49%);
-  -webkit-mask-image: var(--crescent);
-  mask-image: var(--crescent);
-  border-radius: 50%;
+.folio:not([data-stage="open"]) .luna {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 4px #ffbe576e);
 }
-.folio:not([data-stage="open"]) .moon .note { right: 88%; width: 13px; }
+.folio:not([data-stage="open"]) .moon .note { display: none; }
 .room-back, .read-now, .room-hint, .bedroom:before {
   font: 400 clamp(20px, 1.65vw, 30px)/1 CoverScript, var(--hand);
   color: #fff4d5;
@@ -789,101 +842,10 @@ body.cover {
   color: var(--blue);
   text-shadow: 0 0 6px #fff4da, 0 0 14px #fff4da;
 }
-.read-now { right: calc(var(--edge) + 82px); gap: .3em; }
-.read-now span { font: 16px var(--serif); }
+.read-now { right: calc(var(--edge) + clamp(62px, 5.6vw, 95px)); min-height: clamp(44px, 3.5vw, 57px); }
 .folio .read-now:hover, .folio .room-back:hover { color: #ffe19b; }
 .bedroom :focus-visible, .room-back:focus-visible { outline: 2px solid #fff2c2; }
 
-/* All planes use the same width unit. z=0 is the seam between lid and base. */
-.trunk {
-  --depth: calc(.58 * var(--bag));
-  --rim: calc(.048 * var(--bag));
-  --base: calc(.137 * var(--bag));
-  position: absolute;
-  top: var(--floor-y);
-  left: 50%;
-  width: var(--bag);
-  height: var(--depth);
-  transform-style: preserve-3d;
-  transform: translate(-50%, -50%) perspective(calc(3.2 * var(--bag))) rotateX(64deg) rotateZ(-8deg);
-  transition: transform var(--push);
-}
-.folio:not([data-stage="room"]) .trunk {
-  transform: translate(-50%, -50%) perspective(calc(3.2 * var(--bag))) rotateX(58deg) rotateZ(-3deg);
-}
-.trunk div { position: absolute; }
-.floor-shadow {
-  inset: 0;
-  transform: translateZ(calc(-1 * var(--base)));
-  border-radius: 6%;
-  background: #29112a;
-  box-shadow: 0 .02em .6em .4em #20112bba, -.6em 1.7em 1.3em 1em #2c11348c;
-  font-size: calc(.04 * var(--bag));
-}
-.tray, .hinge, .leather, .lining {
-  inset: 0;
-  border-radius: 2.4% / 4%;
-}
-.tray, .lining {
-  background: radial-gradient(ellipse, #fffde5 4%, #ffdb83 34%, #bf6030 92%);
-  border: max(2px, calc(var(--bag) * .012)) solid #bb7749;
-  box-shadow: inset 0 0 0 2px #ffd884, inset 0 0 16px #7a371d;
-}
-.hinge {
-  transform-style: preserve-3d;
-  transform-origin: center top;
-  transform: rotateX(0deg);
-}
-.leather {
-  transform: translateZ(var(--rim));
-  background: linear-gradient(156deg, #ffb55e55, transparent 50%), url("assets/lid.webp") center / 100% 100%;
-  box-shadow: inset 0 0 0 1px #ffc570a6;
-  backface-visibility: hidden;
-}
-.lining {
-  background: linear-gradient(#fbd98125, #ffad5438), url("assets/room.webp") center 34% / cover;
-  transform: rotateX(180deg);
-  backface-visibility: hidden;
-}
-.front {
-  width: 100%;
-  top: 100%;
-  height: var(--base);
-  background: #242042 url("assets/locks.webp") 50% 58.6% / 100% 337%;
-  transform-origin: top;
-  transform: rotateX(-90deg);
-  border-radius: 0 0 2% 2% / 0 0 15% 15%;
-}
-.end {
-  top: 0;
-  width: var(--base);
-  height: 100%;
-  background: linear-gradient(#1b113084, #150c2f75), url("assets/lid.webp") 66% 80% / 720% 138%;
-  border: 1px solid #8b5836;
-}
-.end.left { left: 0; transform-origin: left; transform: rotateY(90deg); }
-.end.right { right: 0; transform-origin: right; transform: rotateY(-90deg); }
-.hinge .end { width: var(--rim); }
-.hinge .end.left { transform: rotateY(-90deg); }
-.hinge .end.right { transform: rotateY(90deg); }
-.hinge .front {
-  height: var(--rim);
-  top: auto;
-  bottom: 0;
-  background-size: 100% 965%;
-  background-position: 50% 34.6%;
-  transform-origin: bottom;
-  border-radius: 2% 2% 0 0 / 30% 30% 0 0;
-}
-.paper-tag {
-  position: absolute;
-  width: 19%;
-  left: 59%;
-  top: 14%;
-  transform-origin: 20% 12%;
-  transform: rotateX(14deg) translateZ(2px);
-  filter: drop-shadow(1px 2px 2px #25143388);
-}
 /* The hit area follows the projection, including both clasps and the tag. */
 .approach {
   --width: calc(var(--bag) * var(--camera));
@@ -901,8 +863,8 @@ body.cover {
 [data-stage="near"] .approach { cursor: pointer; }
 .glint {
   position: absolute;
-  top: 59%;
-  left: 76%;
+  top: 47%;
+  left: 78%;
   width: clamp(16px, 2vw, 32px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -919,7 +881,7 @@ body.cover {
 }
 .room-hint {
   position: absolute;
-  top: 100%;
+  top: 83%;
   left: 50%;
   transform: translate(-50%, 5px);
   white-space: nowrap;
@@ -939,33 +901,13 @@ body.cover {
   0%,100% { opacity: .5; scale: .7; }
   50% { opacity: 1; scale: 1.25; }
 }
-.folio:is([data-stage="opening"],[data-stage="open"]) .hinge {
-  transform: rotateX(108deg);
-  transition: transform 1.08s .08s cubic-bezier(.54,.03,.22,1.05);
-}
 .folio[data-stage="opening"] :is(.approach,.read-now,.moon) { opacity: 0; }
-.folio[data-stage="opening"] .bedroom:after {
-  background: radial-gradient(ellipse at center, #fffef3, #ffdf9b 55%, #f7b97899);
-  transform-origin: 50% 64%;
-  animation: case-light 1.58s both;
-}
-@keyframes case-light {
-  0%,28% { opacity: 0; transform: translateY(12%) scale(.02); }
-  64% { opacity: .44; transform: translateY(8%) scale(.35); }
-  100% { opacity: 1; transform: scale(3); }
-}
 .folio[data-stage="open"] .bedroom { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .folio[data-stage="open"]:not(.passing) .case { animation: afloat var(--period) ease-in-out calc(var(--period) / -4) infinite, arrive .7s ease-out both; }
-  .folio[data-stage="open"]:not(.passing) .case:is(:has(:focus-visible), :active) {
-    animation-play-state: paused, running;
-  }
-  .folio[data-stage="open"]:not(.passing) .fireflies:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: #fff5db;
-    animation: arrive .5s reverse both;
+  .folio[data-stage="open"]:not(.passing) .case > :is(.ink, .portal, .penLink) {
+    animation-name: arrive;
+    animation-duration: .48s;
+    animation-fill-mode: backwards;
   }
   @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 }
